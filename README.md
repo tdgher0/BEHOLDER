@@ -1,0 +1,40 @@
+# BEHOLDER
+
+[Enter the gallery](https://tdgher0.github.io/BEHOLDER/)
+
+Explore paintings and portraits through a question, a story and a link to the original image record. Tap an artwork to enlarge it.
+
+## Run locally
+
+Use Node 24. From `web/`, run `npm ci` and `npm run dev`. Build with `npm run build`.
+
+## Weekly releases
+
+[GitHub Actions](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml) runs Sundays at 04:17 UTC. The workflow collects up to 20 new works, checks the museum evidence and browser layout, saves verified packs and publishes the static gallery to GitHub Pages. A failed check leaves the previous release online. Use **Run workflow** for an extra release.
+
+| Directory | Contents |
+| --- | --- |
+| [web/src](web/src) | React exhibition |
+| [web/gallery](web/gallery) | Image files, checked packs and manifest |
+| [exhibition](exhibition) | Museum adapters, questions and rights checks |
+| [tests](tests) and [web/e2e](web/e2e) | Integrity and browser tests |
+
+## Sources and rights
+
+[Cleveland Museum of Art](https://www.clevelandart.org/open-access-api) and [The Met](https://www.metmuseum.org/hubs/open-access) supply open access records. [Rijksmuseum](https://data.rijksmuseum.nl/) images must carry the Public Domain Mark. The original exhibition also includes public-domain images from Wikimedia Commons. See the image source and rights links on each work. Images are resized and converted to WebP.
+
+Checks confirm agreement with provider metadata. Providers can revise records. Report corrections or rights concerns through [Issues](https://github.com/tdgher0/BEHOLDER/issues) with the artwork URL.
+
+## Verify or extend
+
+Use Python 3.12 from the project root.
+
+```sh
+python -m pip install -r exhibition/requirements.txt
+python -m exhibition --add 10
+python -m exhibition.expand --each 5
+python -m exhibition.verify
+python -m pytest tests/test_exhibition.py
+```
+
+Run `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e` and `node e2e/gallery.mjs` inside web for browser coverage.
