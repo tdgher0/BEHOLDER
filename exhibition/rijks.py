@@ -31,5 +31,8 @@ def parse(x):
 def lookup(key):
     return parse(get('https://id.rijksmuseum.nl/'+str(int(key)),{'Accept':'application/ld+json'}))
 
-def search():
-    return [r['id'].split('/')[-1] for r in get(SEARCH)['orderedItems']]
+def search(cursor=None):
+    url=cursor or SEARCH
+    if url!=SEARCH and not url.startswith('https://data.rijksmuseum.nl/search/collection?'):raise ValueError('Invalid Rijksmuseum page')
+    data=get(url)
+    return [r['id'].split('/')[-1] for r in data['orderedItems']],data.get('next',{}).get('id')

@@ -2,9 +2,11 @@ from .source import get,CC0
 
 BASE='https://collectionapi.metmuseum.org/public/collection/'
 
-def search():
+def search(cursor=None):
     query='v1.1/search?isPublicDomain=true&hasImages=true&medium=Paintings&q=portrait&limit=100'
-    return get(BASE+query)['objectIDs']
+    offset=int(cursor or 0)
+    data=get(BASE+query+'&offset='+str(offset))
+    return data['objectIDs'],offset+100 if offset+100<data['total'] else 0
 
 def lookup(key):
     x=get(BASE+'v1/objects/'+str(int(key)))

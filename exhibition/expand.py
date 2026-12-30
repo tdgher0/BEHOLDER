@@ -1,4 +1,5 @@
-import argparse
+import argparse,json
+from pathlib import Path
 from datetime import datetime,timezone
 from .international import create
 from . import met,rijks
@@ -13,9 +14,12 @@ def expand(count):
     notes={r['reveal']['story'] for r in rows}
     hashes=[int(r['image']['phash'],16) for r in rows]
     additions=[]
+    state=Path('exhibition/cursors.json')
+    cursors=json.loads(state.read_bytes()) if state.exists() else {}
     for museum,module in [('rijks',rijks),('met',met)]:
         n=0
-        for ident in module.search():
+        ids,next_page=module.search(cursors.get(museum))
+        for ident in ids:
             key=f'{museum}:{ident}'
             if key in used:continue
             try:
@@ -34,8 +38,10 @@ def expand(count):
             n+=1
             print(key,row['reveal']['work'],flush=True)
             if n>=count:break
+        if n<count:cursors[museum]=next_page
         print(museum,n,flush=True)
     if additions:publish(additions,now)
+    state.write_text(json.dumps(cursors,sort_keys=True)+'\n',encoding='utf8')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
