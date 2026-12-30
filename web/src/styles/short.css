@@ -1,0 +1,25 @@
+@media(max-height:620px) and (orientation:portrait){
+ .eyebrow{display:none}
+ .option{font-size:12px;padding:4px 9px}
+ .panel{padding-block:1vh}
+ h1,.reveal h2{font-size:19px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .shell{grid-template-rows:36px minmax(0,1fr)}
+ main{grid-template-columns:48% 52%}
+ .brand{font-size:16px}
+ .edition,.eyebrow,.mark{display:none}
+ .counter,.caption{font-size:11px}
+ .caption em{font-size:15px}
+ .circle{height:26px;width:26px}
+ .image-matte{padding:4vh 6% 1vh}
+ .expand{top:6px;right:6px}
+ .panel{padding:0 5%}
+ h1,.reveal h2{font-size:clamp(16px,4.7vh,23px)}
+ .option{font-size:clamp(11px,3.25vh,14px);padding:.6vh 7px;min-height:9vh;line-height:1.15}
+ .below,.reveal a{font-size:12px}
+ .below button{min-height:26px}
+ .reveal p{font-size:14px;line-height:1.25;margin:2vh 0}
+ .primary{min-height:30px;padding:5px 10px;margin-top:2vh;font-size:13px}
+ .feedback{margin-bottom:6px}
+}

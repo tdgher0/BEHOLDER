@@ -1,0 +1,43 @@
+import argparse
+from datetime import datetime,timezone
+from .international import create
+from . import met,rijks
+from .publish import publish,ROOT
+from .check import read
+from requests import RequestException
+
+def expand(count):
+    rows=list(read(ROOT))
+    now=datetime.now(timezone.utc).isoformat()
+    used={r['entity_id'] for r in rows}
+    notes={r['reveal']['story'] for r in rows}
+    hashes=[int(r['image']['phash'],16) for r in rows]
+    additions=[]
+    for museum,module in [('rijks',rijks),('met',met)]:
+        n=0
+        for ident in module.search():
+            key=f'{museum}:{ident}'
+            if key in used:continue
+            try:
+                x=module.lookup(ident)
+                result=create(key,x,now) if x else None
+            except (RequestException,KeyError,ValueError,IndexError,StopIteration,TypeError):
+                continue
+            if not result:continue
+            row,path=result
+            h=int(row['image']['phash'],16)
+            if any((h^v).bit_count()<7 for v in hashes) or row['reveal']['story'] in notes:continue
+            hashes.append(h)
+            notes.add(row['reveal']['story'])
+            used.add(key)
+            additions.append(result)
+            n+=1
+            print(key,row['reveal']['work'],flush=True)
+            if n>=count:break
+        print(museum,n,flush=True)
+    if additions:publish(additions,now)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--each',type=int,default=3)
+    expand(p.parse_args().each)

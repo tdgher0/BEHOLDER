@@ -1,0 +1,32 @@
+.beta-label {
+  display: block;
+  margin: 14px 0 5px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.playtest select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+}
+.playtest textarea {
+  width: 100%;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 12px;
+}
+.beta-actions {
+  display: flex;
+  gap: 4px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}

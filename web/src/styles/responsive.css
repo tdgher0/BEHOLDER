@@ -1,0 +1,20 @@
+@media (max-width: 640px) {
+  .shell { padding: 0 16px; }
+  .header { min-height: 65px; }
+  .brand { font-size: 32px; }
+  main { padding-top: 17px; }
+  .image-panel img { height: clamp(205px, 34vh, 310px); }
+  .question { margin-top: 20px; }
+  .option { min-height: 52px; padding: 9px 11px; gap: 9px; font-size: 14px; }
+  .options { gap: 8px; margin-top: 15px; }
+  .reveal { padding: 18px; }
+}
+@media (max-width: 420px) {
+  .header-actions { gap: 0 10px; }
+  .counter, .beta-shortcut { font-size: 11px; }
+  .image-panel img { height: 218px; }
+  .image-foot { padding: 0 11px; }
+  .observation-credit { padding: 7px 11px 0; }
+  .footer { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .footer a { min-height: 44px; }
+}

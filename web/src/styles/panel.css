@@ -1,0 +1,22 @@
+.panel{align-self:center;padding:0 12%;min-width:0}
+.eyebrow,.feedback{font:bold 11px Arial;letter-spacing:.21em;text-transform:uppercase;color:var(--wine);
+ display:flex;align-items:center;gap:14px;margin-bottom:clamp(14px,3vh,40px)}
+.eyebrow:before,.feedback:before{content:"";width:38px;height:1px;background:currentColor}
+.options{margin-top:4vh;display:grid;gap:1.3vh}
+.option{padding:1.4vh 1.12em;gap:1em;text-align:left;font-size:clamp(15px,1.12vw,23px);
+ line-height:1.32;min-height:7.6vh;background:#fffdf772;border:1px solid #d8ccbb;border-radius:5px;transition:background .2s,color .2s}
+.letter{font:italic 1.2em var(--serif);color:var(--wine);border-right:1px solid #d5c7b6;padding-right:.92em}
+.mark{margin-left:auto;font-size:1.25em;opacity:0}
+@media(hover:hover){
+ .option:hover{background:var(--wine);color:white;border-color:var(--wine)}
+ .option:hover .letter,.option:hover .mark{color:white;opacity:1}
+}
+.below{justify-content:space-between;margin-top:2.6vh;color:#726457;font-size:15px}
+.below button{color:var(--wine);min-height:40px}
+.below span{font-size:1.35em;vertical-align:middle;margin-left:6px}
+.reveal h2{font-size:clamp(28px,2.85vw,56px)}
+.reveal p{font:clamp(18px,1.42vw,28px)/1.52 var(--serif);margin:3vh 0}
+.reveal a{font-size:14px}
+.primary{margin-top:4vh;background:var(--wine);border-radius:4px}
+.primary:hover{background:#542024}
+.positive{color:#376146}

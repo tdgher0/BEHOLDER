@@ -1,0 +1,19 @@
+.right {
+  background: var(--green-light);
+  border-color: #7d9a72;
+}
+.right .letter {
+  color: #355a30;
+  border-color: #86a47b;
+}
+.right .mark { color: #355a30; }
+.wrong {
+  background: #f5e8e0;
+  border-color: #c58d76;
+}
+.wrong .letter {
+  color: var(--red);
+  border-color: #c58d76;
+}
+.wrong .mark { color: var(--red); }
+.dim { opacity: .72; }

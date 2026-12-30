@@ -1,0 +1,17 @@
+.message {
+  padding: 52px 0;
+}
+.message .primary { margin-top: 24px; }
+.skeleton {
+  min-height: 450px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  color: var(--muted);
+}
+.skeleton div {
+  min-height: 280px;
+  background: var(--soft);
+  border-radius: var(--radius);
+}
+.skeleton p { text-align: center; }
