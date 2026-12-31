@@ -3,10 +3,9 @@ from .source import get,CC0
 BASE='https://collectionapi.metmuseum.org/public/collection/'
 
 def search(cursor=None):
-    query='v1.1/search?isPublicDomain=true&hasImages=true&medium=Paintings&q=portrait&limit=100'
-    offset=int(cursor or 0)
-    data=get(BASE+query+'&offset='+str(offset))
-    return data['objectIDs'],offset+100 if offset+100<data['total'] else 0
+    # Only works with an editorial story can pass the Met gate.
+    from .featured import WORKS
+    return [item[0] for item in WORKS], None
 
 def lookup(key):
     x=get(BASE+'v1/objects/'+str(int(key)))
