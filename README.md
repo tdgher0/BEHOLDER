@@ -49,3 +49,5 @@ python -m pytest tests/test_exhibition.py tests/test_collections.py tests/test_l
 ```
 
 Run `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e` and `node e2e/gallery.mjs` inside web for browser coverage.
+
+Transient museum API failures get up to three attempts with backoff. A linked collection still unavailable after a timeout gets one more pass at the same offset after the other museums. Failed searches retain their position. Published records must still pass verification.

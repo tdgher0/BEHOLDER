@@ -14,13 +14,22 @@ def run():
     state = json.loads(path.read_bytes())
     additions = []
     completed = set()
-    for museum, name in MUSEUMS.items():
+    pending = list(MUSEUMS)
+    retried = set()
+    while pending:
+        museum = pending.pop(0)
+        name = MUSEUMS[museum]
         offset = state.get(museum, 0)
         try:
             ids = discover(museum, offset)
             fresh = [q for q in ids if "linked:" + q not in used]
             candidates = {q: item for q, item in catalogue(fresh) if item["museum"] == name}
         except (RequestException, KeyError, ValueError) as exc:
+            if museum not in retried and getattr(exc, "response", None) is None:
+                retried.add(museum)
+                pending.append(museum)
+                print(name, "retrying after other museums", type(exc).__name__, flush=True)
+                continue
             print("::warning::", name, "unavailable", type(exc).__name__, flush=True)
             continue
         completed.add(museum)
@@ -35,7 +44,6 @@ def run():
     if additions:
         publish(additions, now)
     path.write_text(json.dumps(state, sort_keys=True) + "\n", encoding="utf8")
-
 
 if __name__ == "__main__":
     run()
