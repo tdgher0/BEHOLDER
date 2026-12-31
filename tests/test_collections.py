@@ -1,10 +1,10 @@
-from exhibition.collections_api import RECORDS, eligible
+from exhibition.collections_api import ARCHIVE, RECORDS, eligible
 from exhibition.world import draft
 
 
 def test_museum_catalogue():
     assert len({r["museum"] for r in RECORDS}) >= 8
-    for item in RECORDS:
+    for item in RECORDS + ARCHIVE:
         reveal, kind, prompt, answers = draft("collection:" + item["id"], item)
         assert kind == "narrative" and len(set(answers)) == 4
         assert reveal["story"] != reveal["detail"] and prompt.endswith("?")

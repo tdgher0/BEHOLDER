@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 from .source import PD, get
+from .artist_search import ARCHIVE, check_archive
 
 RECORDS = json.loads(Path(__file__).with_name("collections.json").read_bytes())
 API = "https://commons.wikimedia.org/w/api.php?"
@@ -11,8 +12,8 @@ API = "https://commons.wikimedia.org/w/api.php?"
 @lru_cache(maxsize=1)
 def images():
     params = dict(action="query", format="json", prop="imageinfo", iiurlwidth=1280,
-                  iiprop="url|extmetadata|mime|size",
-                  titles="|".join("File:" + r["file"] for r in RECORDS))
+                  iiprop="url|extmetadata|mime|size|sha1",
+                  titles="|".join("File:" + r["file"] for r in RECORDS + ARCHIVE))
     pages = get(API + urlencode(params))["query"]["pages"]
     return {p["title"][5:]: p["imageinfo"][0] for p in pages.values() if p.get("imageinfo")}
 
@@ -30,12 +31,12 @@ def eligible(info):
 
 
 def search(cursor=None):
-    return [r["id"] for r in RECORDS], None
+    return [r["id"] for r in RECORDS + ARCHIVE], None
 
 
 def lookup(key):
-    item = next(r for r in RECORDS if r["id"] == key)
+    item = next(r for r in RECORDS + ARCHIVE if r["id"] == key)
     info = images().get(item["file"], {})
-    if eligible(info):
+    if eligible(info) and (item not in ARCHIVE or check_archive(item, info)):
         return dict(item, page=info["descriptionurl"], image=info["url"].split("?")[0],
                     preview=info["thumburl"], rights=PD)

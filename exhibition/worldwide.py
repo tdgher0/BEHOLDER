@@ -1,5 +1,6 @@
 import json
 from .regional_query import page
+from .artist_search import ARTISTS, artist_matches
 from .africa import SUBJECTS, local_match, subject_match
 from .african_search import discover_africa
 from pathlib import Path
@@ -8,6 +9,7 @@ from .linked_data import one, values
 
 COUNTRIES = json.loads(Path(__file__).with_name("countries.json").read_text(encoding="utf8"))
 SEARCHES = {name: set(items) - {"Q668"} for name, items in COUNTRIES.items()}
+SEARCHES[ARTISTS] = SEARCHES["Africa"]
 SEARCHES["African places"] = set()
 SEARCHES[SUBJECTS] = set()
 SEARCHES[WORLD] = {"Q668"}
@@ -16,6 +18,8 @@ NAMES = {n for group in COUNTRIES.values() for n in group.values()} | {"China", 
 
 
 def matches(q, region):
+    if region == ARTISTS:
+        return artist_matches(one(q, "P170"), SEARCHES["Africa"])
     if region == SUBJECTS:
         return subject_match(q)
     if region == "African places":
@@ -41,4 +45,4 @@ def regional_page(endpoint, region, offset, size):
         works = discover_africa(endpoint, region, start * 12 * size, 12 * size)
         return works[index:index + size]
     ids = tuple(sorted(SEARCHES[region]))
-    return page(endpoint, ids, offset, size)
+    return page(endpoint, ids, offset, size, region == ARTISTS)

@@ -15,7 +15,7 @@ def run():
     additions = []
     counts = dict.fromkeys(MUSEUMS, 0)
     pages = dict.fromkeys(MUSEUMS, 0)
-    pending = sorted(rotation(MUSEUMS, datetime.fromisoformat(now).toordinal()), key=lambda k: k not in SEARCHES)
+    pending = sorted(rotation(MUSEUMS, datetime.fromisoformat(now).toordinal()), key=lambda k: (k != "African artists", k not in SEARCHES))
     retried = set()
     while pending and len(additions) < 115:
         museum = pending.pop(0)

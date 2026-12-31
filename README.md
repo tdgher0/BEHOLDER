@@ -67,3 +67,14 @@ Africa, Asia and South America each have a separate daily search and cursor. Ind
 ## African collections and subjects
 
 Alongside the country search, the daily job searches creation cities and historical territories, and artists with both African birthplace and work or historical citizenship records. A separate subject search covers depicted African places and portraits of people born there. Subject matches do not establish the artist's nationality or the painting's origin. See [the geographic index](exhibition/african_places.json) and [additional museum sources](exhibition/africa.py). These collections are searched through Wikidata and Commons. All additions pass the same story, attribution, public-domain and duplication checks before release.
+
+## African artists
+
+The daily worldwide search prioritizes creators whose citizenship and birthplace
+country agree. A sitter or landscape alone cannot qualify a creator. This conservative
+rule can miss artists with incomplete records or cross-border histories.
+
+The supplementary artist_archive.json contains editorial questions and stories
+from museum, foundation and auction records. Imports recheck the artist name,
+dates and geography, Commons public-domain metadata and exact file hash.
+Newly discovered works still pass the regular evidence, rights and duplicate checks.
