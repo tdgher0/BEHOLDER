@@ -1,11 +1,13 @@
 from urllib.parse import urlencode
 from .source import get
+from .regions import PRIORITY, rotation
 from .collections_api import RECORDS
 from .linked_data import fetch, one, values
 
 MUSEUMS = {r["collection_id"]: r["museum"] for r in RECORDS}
 MUSEUMS.update(Q160236="Metropolitan Museum of Art", Q190804="Rijksmuseum",
                Q214867="National Gallery of Art, Washington")
+MUSEUMS.update(PRIORITY)
 BATCH = 24
 ENDPOINT = "https://query.wikidata.org/sparql?"
 

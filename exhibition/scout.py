@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 from requests import RequestException
-from .holdings import BATCH, MUSEUMS, discover
+from .holdings import BATCH, MUSEUMS, discover, rotation
 from .linked_images import search_batch
 from .publish import publish
 from .inventory import inventory, collect
@@ -15,7 +15,7 @@ def run():
     additions = []
     counts = dict.fromkeys(MUSEUMS, 0)
     pages = dict.fromkeys(MUSEUMS, 0)
-    pending = list(MUSEUMS)
+    pending = rotation(MUSEUMS, datetime.fromisoformat(now).toordinal())
     retried = set()
     while pending and len(additions) < 115:
         museum = pending.pop(0)
