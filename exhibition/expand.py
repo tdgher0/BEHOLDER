@@ -2,7 +2,7 @@ import argparse,json
 from pathlib import Path
 from datetime import datetime,timezone
 from .international import create
-from . import met,rijks
+from . import met,rijks,collections_api
 from .publish import publish,ROOT
 from .check import read
 from requests import RequestException
@@ -17,7 +17,7 @@ def expand(count):
     additions=[]
     state=Path('exhibition/cursors.json')
     cursors=json.loads(state.read_bytes()) if state.exists() else {}
-    for museum,module in [('rijks',rijks),('met',met)]:
+    for museum,module in [('collection',collections_api),('rijks',rijks),('met',met)]:
         n=0
         ids,next_page=module.search(cursors.get(museum))
         for ident in ids:
@@ -39,7 +39,7 @@ def expand(count):
             used.add(key)
             additions.append(result)
             n+=1
-            if n>=count:break
+            if museum!='collection' and n>=count:break
         if n<count:cursors[museum]=next_page
     if additions:publish(additions,now)
     state.write_text(json.dumps(cursors,sort_keys=True)+'\n',encoding='utf8')

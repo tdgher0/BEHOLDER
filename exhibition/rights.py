@@ -1,6 +1,6 @@
 from urllib.parse import unquote,urlencode
 from .source import get,PD,CC0
-from . import met,rijks
+from . import met,rijks,collections_api
 from .world import draft
 
 def require(ok,identity):
@@ -22,12 +22,14 @@ def commons(rows):
 def international(row):
     key=row['entity_id']
     name,num=key.split(':')
-    x={'met':met,'rijks':rijks}[name].lookup(num)
+    x={'met':met,'rijks':rijks,'collection':collections_api}[name].lookup(num)
     require(x,key)
     r,kind,prompt,answers=draft(key,x)
     im=row['image']
     require(all(row['reveal'][k]==v for k,v in r.items()) and
-        row['reveal']['sources'][0]['url']==x['page']==im['source_page_url'] and
+        row['reveal']['sources'][0]['url']==x.get('source',x['page']) and
+        im['source_page_url']==x['page'] and im['creator']==x['artist'] and
+        im['license']==('Public-domain' if x['rights']==PD else 'CC0-1.0') and
         im['source_file_url']==x['image'] and im['license_url']==x['rights'] and
         row['question']==prompt and row['tags']==['painting',kind] and
         row['correct_option_id']=='a' and

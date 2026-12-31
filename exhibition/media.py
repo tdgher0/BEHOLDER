@@ -3,17 +3,19 @@ from io import BytesIO
 import requests, time, hashlib
 from PIL import Image, ImageOps
 from .catalog import CACHE
+from .source import UA
 
 def download(x):
     url=x['images']['web']['url']
     path=CACHE/(hashlib.sha256(url.encode()).hexdigest()+'.webp')
     if path.exists():return path
+    CACHE.mkdir(parents=True,exist_ok=True)
     for attempt in range(3):
         try:
             target=url
             if url.startswith('https://images.metmuseum.org/CRDImages/'):
                 target=url.replace('https://images.metmuseum.org/','https://images2.metmuseum.org/',1)
-            with requests.get(target,timeout=24,stream=True,allow_redirects=False) as r:
+            with requests.get(target,headers={'User-Agent':UA},timeout=24,stream=True,allow_redirects=False) as r:
                 r.raise_for_status()
                 raw=r.raw.read(9000001)
                 if len(raw)>9000000:return

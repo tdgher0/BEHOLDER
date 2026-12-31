@@ -1,0 +1,162 @@
+[
+  {
+    "id": "taipei",
+    "museum": "National Palace Museum, Taipei",
+    "title": "Early Spring",
+    "artist": "Guo Xi",
+    "date": "1072",
+    "medium": "Ink and color on silk",
+    "file": "Guo Xi - Early Spring (large).jpg",
+    "question": "What first caught the emperor’s attention before Guo Xi rose through the court academy?",
+    "answers": [
+      "Palace walls and screens",
+      "Portraits on coins",
+      "Maps for the army",
+      "Illustrated herbal books"
+    ],
+    "story": "Guo Xi painted walls and screens in the capital’s palaces. His work caught the emperor’s eye, and he rose to the highest painting post in the court academy.",
+    "detail": "Follow the slope upward until the mountain vanishes into mist. Guo Xi could suggest a vast distance by leaving a little silk almost bare. See how the pines emerge again above it.",
+    "source": "https://theme.npm.edu.tw/selection/Article.aspx?lang=2&sNo=04000960",
+    "category": "Paintings in the National Palace Museum"
+  },
+  {
+    "id": "kolkata",
+    "museum": "Victoria Memorial Hall, Kolkata",
+    "title": "Bharat Mata",
+    "artist": "Abanindranath Tagore",
+    "date": "1905",
+    "medium": "Watercolor",
+    "file": "Bharat Mata by Abanindranath Tagore.jpg",
+    "question": "How does Tagore give a human figure the power to carry four gifts at once?",
+    "answers": [
+      "Four arms",
+      "A crown of baskets",
+      "A pair of attendants",
+      "A woven shoulder bag"
+    ],
+    "story": "Look on either side of the saffron robe. Four arms hold separate gifts. In Tagore’s 1905 watercolor, the idea of a motherland takes the shape of a single woman.",
+    "detail": "The original is only ten and a half inches tall. Imagine standing close enough to see the tiny details in her hands. How does that intimate scale change the way you read a national symbol?",
+    "source": "https://artsandculture.google.com/asset/%E2%80%98bharatmata%E2%80%99-abanindranath-tagore/oAEeunKSH5SPag",
+    "category": "Paintings in Victoria Memorial, Kolkata"
+  },
+  {
+    "id": "paulista",
+    "museum": "Museu Paulista, São Paulo",
+    "title": "Independence or Death!",
+    "artist": "Pedro Américo",
+    "date": "1888",
+    "medium": "Oil on canvas",
+    "file": "Pedro Américo - Independência ou Morte - Google Art Project.jpg",
+    "question": "In which city did Américo finish this vision of Brazilian independence?",
+    "answers": [
+      "Florence",
+      "Rio de Janeiro",
+      "Lisbon",
+      "São Paulo"
+    ],
+    "story": "Américo finished the canvas in Florence in 1888. He was looking back more than six decades to the declaration of Brazilian independence in 1822.",
+    "detail": "The painting was commissioned for the Hall of Honor at the Ipiranga Monument. Look at how the raised swords lead your eye toward the prince. Which figures have to watch from the edge?",
+    "source": "https://artsandculture.google.com/story/-gUhK9JtTdxIKA?hl=en",
+    "category": "Paintings in the Museu Paulista"
+  },
+  {
+    "id": "melbourne",
+    "museum": "National Gallery of Victoria, Melbourne",
+    "title": "Shearing the Rams",
+    "artist": "Tom Roberts",
+    "date": "1890",
+    "medium": "Oil on canvas",
+    "file": "Tom Roberts - Shearing the rams - Google Art Project.jpg",
+    "question": "What did Roberts pay two sisters to stir up in the shearing shed?",
+    "answers": [
+      "Dust",
+      "Loose wool",
+      "Smoke",
+      "Steam"
+    ],
+    "story": "Roberts gave Susan Bourne and her sister sixpence each to stir up dust. The haze that softens the light inside the shed took a little help from two local children.",
+    "detail": "Look for the smiling young face turned toward you. The model was Susan herself, just nine years old. Everyone else seems absorbed in the work, but for a moment she meets your eye.",
+    "source": "https://www.ngv.vic.gov.au/wp-content/uploads/2020/03/NGVMAG_REDESIGN_JULAUG19_v21_All.pdf#page=41",
+    "category": "Paintings in the National Gallery of Victoria"
+  },
+  {
+    "id": "uffizi",
+    "museum": "Uffizi Galleries, Florence",
+    "title": "The Birth of Venus",
+    "artist": "Sandro Botticelli",
+    "date": "c. 1485",
+    "medium": "Tempera on canvas",
+    "file": "Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+    "question": "Which island is Venus about to reach on her shell?",
+    "answers": [
+      "Cyprus",
+      "Crete",
+      "Sicily",
+      "Delos"
+    ],
+    "story": "The title suggests a birth, yet Venus is already fully grown. Botticelli shows the moment the winds carry her across the water to the shore of Cyprus.",
+    "detail": "Trace the wind from the lips on the left through the airborne roses to the folds of the cloak on the right. The whole shore seems to move in anticipation of her first step.",
+    "source": "https://www.uffizi.it/en/artworks/birth-of-venus",
+    "category": "Paintings in the Uffizi Gallery"
+  },
+  {
+    "id": "prado",
+    "museum": "Museo del Prado, Madrid",
+    "title": "Las Meninas",
+    "artist": "Diego Velázquez",
+    "date": "1656",
+    "medium": "Oil on canvas",
+    "file": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+    "question": "Where do the king and queen appear in this room full of courtiers?",
+    "answers": [
+      "A mirror on the back wall",
+      "The open doorway",
+      "A tapestry overhead",
+      "The foreground beside the dog"
+    ],
+    "story": "The king and queen appear in a small mirror on the back wall. The brightest figure in the room is their daughter, yet several faces turn toward the space where we stand.",
+    "detail": "What does that mirror reflect? Perhaps the royal couple is standing in front of us. Perhaps we see their portraits on the hidden face of the enormous canvas. Velázquez leaves both readings open.",
+    "source": "https://smarthistory.org/diego-velazquez-las-meninas/",
+    "category": "Paintings in the Museo del Prado"
+  },
+  {
+    "id": "chicago",
+    "museum": "Art Institute of Chicago",
+    "title": "A Sunday on La Grande Jatte",
+    "artist": "Georges Seurat",
+    "date": "1884–86",
+    "medium": "Oil on canvas",
+    "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+    "question": "Where did Seurat extend his experiment in color beyond the riverside scene?",
+    "answers": [
+      "A painted border",
+      "A second canvas behind it",
+      "A stained-glass canopy",
+      "A mosaic on the floor"
+    ],
+    "story": "Look along the very edge of the scene. Seurat added a painted border of colored marks, continuing his experiments with what happens when neighboring colors meet.",
+    "detail": "Move closer, then pull back. The colored marks that stand apart at close range begin to merge into light and shade. Try it where the sunlit grass meets the cool shadow in front.",
+    "source": "https://www.artic.edu/files/c4499808-0a7e-4d75-af0b-d0f8c92bbdff/AIC_MuseumStudies_14-2_UPDF.pdf#page=69",
+    "category": "Paintings in the Art Institute of Chicago"
+  },
+  {
+    "id": "louvre",
+    "museum": "Musée du Louvre, Paris",
+    "title": "Mona Lisa",
+    "artist": "Leonardo da Vinci",
+    "date": "Early 1500s",
+    "medium": "Oil on wood",
+    "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+    "question": "What happened in 1911 that put this portrait in newspaper headlines?",
+    "answers": [
+      "A museum worker stole it",
+      "A second face was uncovered",
+      "It was sold at auction",
+      "A flood damaged the panel"
+    ],
+    "story": "In 1911 an Italian museum worker stole the Mona Lisa, claiming he wanted to take it back to Italy. News of the missing portrait spread through the press.",
+    "detail": "Behind the famous smile is a name. The Louvre identifies the sitter as Lisa Gherardini, wife of Francesco del Giocondo. His family name survives in the painting’s Italian title, La Gioconda.",
+    "source": "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/a-superstar-and-a-wedding-crowd",
+    "category": "Paintings in the Louvre"
+  }
+]

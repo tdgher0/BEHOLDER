@@ -14,13 +14,14 @@ runs:
       if: inputs.expand == 'true'
       shell: bash
       run: |
+        python -m exhibition.scout
         python -m exhibition --add 25
         python -m exhibition.expand --each 5
     - name: Check evidence, image rights and provenance
       shell: bash
       run: |
         python -m exhibition.verify
-        python -m pytest -q tests/test_exhibition.py
+        python -m pytest -q tests/test_exhibition.py tests/test_collections.py
     - name: Build and test the exhibition
       working-directory: web
       env:

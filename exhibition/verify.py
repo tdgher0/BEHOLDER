@@ -23,7 +23,7 @@ def verify():
                 require(im['license_url']==CC0 and r['tags'][0]=='painting',key)
             elif key.startswith('featured:'):
                 verify_feature(r)
-            elif key.startswith(('met:','rijks:')):
+            elif key.startswith(('met:','rijks:','collection:')):
                 checks.append(pool.submit(international,r))
             elif url.startswith('https://commons.wikimedia.org/wiki/File:'):wiki.append(r)
             elif url.startswith('https://clevelandart.org/art/'):checks.append(pool.submit(cleveland,im))
