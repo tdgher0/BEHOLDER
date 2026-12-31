@@ -26,7 +26,7 @@ def expand(count):
             try:
                 x=module.lookup(ident)
                 result=create(key,x,now) if x else None
-            except (RequestException,KeyError,ValueError,IndexError,StopIteration,TypeError):
+            except (RequestException,AttributeError,KeyError,ValueError,IndexError,StopIteration,TypeError):
                 continue
             if not result:continue
             row,path=result

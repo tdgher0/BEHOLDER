@@ -7,7 +7,10 @@ def english(items):
     return [v for v in items if any(l['id'].endswith('/300388277') for l in v.get('language',[]))]
 
 def parse(x):
-    if not any(n.get('@value')=='painting' for t in x['classified_as'] for n in t.get('notation',[])):return
+    types = (t for t in x['classified_as'] if isinstance(t, dict))
+    notes = (n for t in types for n in t.get('notation', []) if isinstance(n, dict))
+    if not any(n.get('@value') == 'painting' for n in notes):
+        return
     subject=x['subject_of']
     if not any(t['id']==CC0 for s in subject for r in s.get('subject_to',[]) for t in r['classified_as']):return
     media=[o for s in subject for o in s.get('digitally_carried_by',[])]

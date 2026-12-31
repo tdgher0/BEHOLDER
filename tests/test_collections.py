@@ -22,3 +22,8 @@ def test_missing_or_restricted_image_fails_closed():
     assert not eligible(dict(info, mime="image/png"))
     info["extmetadata"]["Copyrighted"]["value"] = "True"
     assert not eligible(info)
+
+
+def test_unstructured_classification_is_rejected():
+    from exhibition.rijks import parse
+    assert parse({'classified_as': ['painting', {'notation': ['painting']}]}) is None
