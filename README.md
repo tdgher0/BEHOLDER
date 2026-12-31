@@ -1,6 +1,6 @@
 # BEHOLDER
 
-[Enter the gallery](https://tdgher0.github.io/BEHOLDER/)
+[Enter the gallery](https://beholder-e1j.pages.dev/)
 
 BEHOLDER opens with **Hidden Stories**, a guided tour of 12 works. Choose an answer, then use **Read more** to discover a second detail. Select **All works** to browse freely. Tour and collection progress are kept separately on this device.
 
@@ -86,11 +86,11 @@ Run `python -m exhibition.release_checks` from the public checkout after buildin
 ## Cloudflare Pages Free
 
 GitHub Actions advances the verified branch only after release checks pass.
-Connect this repository to Cloudflare Pages with production branch `verified`,
+Cloudflare Pages uses production branch `verified`,
 preview branches disabled, root `web`, build `npm run build`, output `dist`
 and Node 24. Keep automatic production builds enabled. Images are copied unchanged.
 Verify the Cloudflare URL, artwork count and quiz before setting the GitHub Actions
 repository variable `CLOUDFLARE_SITE` to the HTTPS pages.dev origin without a trailing slash.
-The next release publishes a small redirect on GitHub Pages preserving query and hash.
+The release workflow publishes a small redirect on GitHub Pages preserving query and hash.
 Leave that variable unset for standalone GitHub hosting. Browser progress is origin-specific.
 CI warns at 16,000 files and blocks releases over 20,000 files or 25 MiB per file.
