@@ -1,5 +1,6 @@
 from .rights import require,commons,international,cleveland,CC0
 from .publish import ROOT
+from .featured import verify_feature
 from .check import read
 from .audit import audit
 from .catalog import catalog
@@ -20,6 +21,8 @@ def verify():
             url=im['source_page_url']
             if key.startswith('cma:'):
                 require(im['license_url']==CC0 and r['tags'][0]=='painting',key)
+            elif key.startswith('featured:'):
+                checks.append(pool.submit(verify_feature,r))
             elif key.startswith(('met:','rijks:')):
                 checks.append(pool.submit(international,r))
             elif url.startswith('https://commons.wikimedia.org/wiki/File:'):wiki.append(r)

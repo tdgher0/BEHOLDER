@@ -10,9 +10,10 @@ from requests import RequestException
 def expand(count):
     rows=list(read(ROOT))
     now=datetime.now(timezone.utc).isoformat()
-    used={r['entity_id'] for r in rows}
+    used={(r.get('entity_id') or '').replace('featured:', 'met:') for r in rows}
     notes={r['reveal']['story'] for r in rows}
     hashes=[int(r['image']['phash'],16) for r in rows]
+    prompts={r["question"] for r in rows}
     additions=[]
     state=Path('exhibition/cursors.json')
     cursors=json.loads(state.read_bytes()) if state.exists() else {}
@@ -31,18 +32,17 @@ def expand(count):
             row,path=result
             h=int(row['image']['phash'],16)
             if any((h^v).bit_count()<7 for v in hashes) or row['reveal']['story'] in notes:continue
+            if row["question"] in prompts:continue
+            prompts.add(row["question"])
             hashes.append(h)
             notes.add(row['reveal']['story'])
             used.add(key)
             additions.append(result)
             n+=1
-            print(key,row['reveal']['work'],flush=True)
             if n>=count:break
         if n<count:cursors[museum]=next_page
-        print(museum,n,flush=True)
     if additions:publish(additions,now)
     state.write_text(json.dumps(cursors,sort_keys=True)+'\n',encoding='utf8')
-
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--each',type=int,default=3)

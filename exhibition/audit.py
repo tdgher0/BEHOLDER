@@ -1,30 +1,25 @@
 from .catalog import catalog
-from .select_art import place,clean,acceptable
-from .questions import artist,CLUES
+from .select_art import clean,acceptable
+from .questions import artist
+from .story_questions import compose
 from .check import read
 from .publish import ROOT
 
 def evidence(row,x):
     r=row['reveal']
     im=row['image']
-    kind=row['tags'][1]
-    answers={o['id']:o['text'] for o in row['options']}
-    answer=answers[row['correct_option_id']]
-    note=r['story']
-    if not acceptable(x) or note not in clean(x[r['field']]):return False
-    if len(answers)!=4 or len(set(answers.values()))!=4:return False
+    if not acceptable(x):return False
     if (r['work'],r['artist'],r['method'],r['date'],r['culture'])!=(
         clean(x['title']),artist(x),clean(x['technique']),x['creation_date'],x['culture'][0]):return False
     if not im['source_page_url']==x['url']==r['sources'][0]['url']:return False
     if im['source_file_url']!=x['images']['web']['url'] or im['license']!='CC0-1.0':return False
-    if kind=='missing':return row['question'].replace('____',answer)==note
-    if kind=='detail':
-        return (answer.lower() in note.lower() and
-                [row['question'],answer,*list(answers.values())[1:]]==CLUES.get(x['id']))
-    if kind=='surface':
-        support=x['technique'].lower().split(' on ',1)[-1].split(',')[0]
-        return support.removeprefix('a ').removeprefix('sized ').removeprefix('laid ').split()[0]==answer
-    return answer=={'artist':artist(x),'title':clean(x['title']),'culture':place(x)}.get(kind)
+    expected=compose(x,x['title']+' '+artist(x))
+    if not expected:return False
+    question,choices,lead,detail=expected
+    return (row['tags']==['painting','narrative'] and row['question']==question and
+        row['correct_option_id']=='a' and len(set(v.casefold() for v in choices))==4 and
+        row['options']==[dict(id=k,text=v) for k,v in zip('abcd',choices)] and
+        r['story']==lead and r.get('detail')==detail and choices[0].casefold() in lead.casefold())
 
 def audit(rows,records):
     sources={'cma:'+str(x['id']):x for x in records}

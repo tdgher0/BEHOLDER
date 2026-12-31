@@ -14,7 +14,7 @@ export function DiscoveryRound({ game }: { game: Discovery }) {
 
       <article className="panel">
         {view.selected !== undefined ?
-          <StoryReveal view={view} busy={navigation.busy} onNext={actions.continueRound} /> :
+          <StoryReveal key={view.round.challenge.id} view={view} busy={navigation.busy} onNext={actions.continueRound} /> :
           <>
             <Question view={view} onAnswer={actions.answer} />
             <div className="below">

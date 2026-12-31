@@ -1,5 +1,5 @@
 .image-panel{display:grid;grid-template-rows:minmax(0,1fr) auto;color:#fff7e9;min-height:0;
- background:radial-gradient(ellipse at 50% 0,#795047 0%,#482321 55%,#2c1617 100%)}
+ background:radial-gradient(ellipse at 50% 0,#484843 0%,#222529 55%,#0b0e10 100%)}
 .image-matte{min-height:0;display:flex;align-items:center;justify-content:center;position:relative;
  padding:5vh 6% 2vh;cursor:zoom-in}
 .image-matte img{display:block;max-width:100%;max-height:100%;height:auto;width:auto;object-fit:contain;
@@ -11,4 +11,4 @@
 .caption i{font:italic 20px var(--serif);border-color:#fff6}
 .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;background:#110f0e;padding:0;cursor:zoom-out}
 .viewer img{width:100%;height:100%;object-fit:contain}
-.viewer button{position:absolute;right:16px;top:16px;color:white;background:#161311cc;font-size:25px}
+.viewer .circle{position:absolute;right:16px;top:16px;color:white;background:#161311cc;font-size:25px}

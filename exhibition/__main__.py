@@ -1,9 +1,10 @@
-import argparse,collections
+import argparse
 from datetime import datetime,timezone
 from .catalog import catalog
-from .select_art import balanced,story
+from .selection import ranked
+from .story_questions import compose
 from .media import batches
-from .questions import quiz,artist
+from .questions import artist
 from .rounds import make
 from .check import read,verify
 from .publish import publish,ROOT
@@ -16,24 +17,27 @@ def run(limit):
     from .audit import audit
     records=list(catalog())
     audit(old,records)
-    pool=list(balanced(records))
+    prompts={r["question"] for r in old}
     now=datetime.now(timezone.utc).isoformat()
     rows=[]
-    candidates=[x for x in pool if x['url'] not in used and story(x)[1] not in notes]
+    questions={x['id']: (x, compose(x,x['title']+' '+artist(x)))
+               for x in ranked(records) if x['url'] not in used}
+    candidates=[x for x,q in questions.values() if q and len(q[0])<=117]
     for x,path in batches(candidates[:limit*2+20]):
-        q=quiz(x,pool)
-        if not path or not q or x['url'] in used or story(x)[1] in notes:continue
-        if len(artist(x))>36 or len(q[1])>117:continue
-        row=make(x,path,q,now)
+        prompt,choices,lead,detail=questions[x['id']][1]
+        if not path or prompt in prompts or lead in notes or x['url'] in used:continue
+        row=make(x,path,('narrative',prompt,choices),now)
+        row['reveal'].update(story=lead,detail=detail)
+        row['reveal'].pop('field')
         h=int(row['image']['phash'],16)
         if any((h^v).bit_count()<7 for v in hashes):continue
-        verify(row,x,pool)
+        verify(row,x,records)
         used.add(x['url'])
-        notes.add(story(x)[1])
+        prompts.add(prompt)
+        notes.add(lead)
         hashes.append(h)
         rows.append((row,path))
         if len(rows)>=limit:break
-    print('New questions:',collections.Counter(r['tags'][1] for r,_ in rows))
     audit([r for r,_ in rows],records)
     if rows:publish(rows,now)
 

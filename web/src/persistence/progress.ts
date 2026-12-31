@@ -1,14 +1,18 @@
+import { guided } from '../tour';
 import type { Progress } from '../domain/types';
 import { database } from './database';
 
 export const emptyProgress = (): Progress => ({ seen: [], answered: 0, correct: 0 });
+
+
+const progressKey = guided ? 'hidden-stories-1' : 'current';
 let fallback = emptyProgress();
 
 export async function loadProgress(): Promise<Progress> {
   try {
     const db = await database();
     return await new Promise((resolve, reject) => {
-      const request = db.transaction('progress', 'readonly').objectStore('progress').get('current');
+      const request = db.transaction('progress', 'readonly').objectStore('progress').get(progressKey);
       request.onsuccess = () => {
         const value = request.result;
         if (value && Array.isArray(value.seen) &&
@@ -28,7 +32,7 @@ export async function saveProgress(progress: Progress) {
     const db = await database();
     await new Promise<void>((resolve, reject) => {
       const transaction = db.transaction('progress', 'readwrite');
-      transaction.objectStore('progress').put(progress, 'current');
+      transaction.objectStore('progress').put(progress, progressKey);
       transaction.oncomplete = () => resolve();
       transaction.onerror = () => reject(transaction.error);
       transaction.onabort = () => reject(transaction.error);

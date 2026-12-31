@@ -16,6 +16,7 @@ export type ImageCredit = {
 };
 
 export type Reveal = {
+  detail?: string;
   culture?: string; work: string; artist: string; title: string; story: string;
   creator: string | null; date: string | null;
   method: string | null; sources: Source[];
@@ -36,6 +37,7 @@ export type Pack = {
 
 export type Manifest = {
   schema_version: 1; content_version: string; generated_at: string;
+  itinerary?: string[];
   packs: Pack[]; removed_ids: string[];
 };
 

@@ -1,3 +1,4 @@
+import { DetailViewer } from './DetailViewer';
 import { useRef } from 'react';
 import type { ReadyRound } from '../../../content/images';
 import { imageURL } from '../../../content/images';
@@ -26,10 +27,7 @@ export function Observation({ round, failed, onError, solved }: {
     </button>
     <div className="caption"><button className="caption-info" onClick={()=>info.current?.showModal()} aria-label="Artwork details and sources">
       <span><em>{title}</em>{maker} · {reveal.date}</span><i>ⓘ</i></button>{source}</div>
-    <dialog ref={viewer} className="viewer" aria-label="Enlarged artwork"
-      onClick={()=>viewer.current?.close()}>
-      {source}<img className="full-art" src={src} alt={alt}/><button className="circle" aria-label="Close artwork">×</button>
-    </dialog>
+    <DetailViewer viewer={viewer} src={src} alt={alt} source={source} />
     <dialog ref={info} className="info" aria-label="Artwork details">
       <button className="circle" aria-label="Close details" onClick={()=>info.current?.close()}>×</button>
       <h2>{title}</h2>

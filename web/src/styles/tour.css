@@ -1,0 +1,31 @@
+.switch {
+  color: var(--gold);
+  margin-left: auto;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.header .counter { margin-left: 0; }
+.story-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--gold);
+  gap: 8px;
+}
+.story-links button {
+  font: bold 15px Arial;
+  min-height: 36px;
+}
+.story-links a { font-size: 13px; }
+.reveal:has(.story-links button) .primary { margin-top: 2vh; }
+@media (max-width: 860px) {
+  .header .edition, .header progress { display: none; }
+  .header .counter { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .header .switch { font-size: 13px; }
+}
+@media (max-height: 620px) {
+  .story-links button { min-height: 26px; font-size: 13px; }
+  .story-links a { font-size: 12px; }
+  .reveal p { font-size: 14px; line-height: 1.25; }
+}

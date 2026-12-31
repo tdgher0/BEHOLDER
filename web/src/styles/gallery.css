@@ -1,15 +1,15 @@
-:root{--wine:#782f34;--ink:#29221e;--paper:#f7f3ea;color:var(--ink);background:var(--paper);font-family:Arial,sans-serif}
+:root{--gold:#e6c383;--ink:#f1ebdf;--paper:#181b1e;color:var(--ink);background:var(--paper);font-family:Arial,sans-serif}
 button{background:none;color:inherit;border:0;padding:0}
 .shell{height:100dvh;display:grid;grid-template-rows:clamp(58px,9vh,88px) minmax(0,1fr)}
 .header,.brand,.counter,.circle,.caption,.below,.option{display:flex;align-items:center}
-.header{padding:0 3vw;gap:2vw;border-bottom:1px solid #33201624}
+.header{padding:0 3vw;gap:2vw;border-bottom:1px solid #ffffff20}
 .brand{gap:.45em;text-decoration:none;font:clamp(24px,2vw,38px) var(--serif);letter-spacing:.11em}
-.brand svg{width:1.55em;color:var(--wine)}
-.edition{border-left:1px solid #baa993;padding-left:2vw;font:italic 18px var(--serif);color:#76604d}
+.brand svg{width:1.55em;color:var(--gold)}
+.edition{border-left:1px solid #baa993;padding-left:2vw;font:italic 18px var(--serif);color:#bcb6ab}
 .counter{margin-left:auto;font-size:13px;gap:12px;font-variant-numeric:tabular-nums}
-progress{appearance:none;border:0;height:3px;width:9vw;background:#dfd6ca;accent-color:var(--wine)}
-progress::-webkit-progress-bar{background:#dfd6ca}
-progress::-webkit-progress-value{background:var(--wine)}
+progress{appearance:none;border:0;height:3px;width:9vw;background:#434343;accent-color:var(--gold)}
+progress::-webkit-progress-bar{background:#434343}
+progress::-webkit-progress-value{background:var(--gold)}
 .circle{width:38px;height:38px;border-radius:50%;justify-content:center;border:1px solid #91857888;flex:none}
 .circle svg{width:19px}
 .circle:hover{background:#aaa2}
@@ -21,4 +21,4 @@ dialog::backdrop{background:#18120ecc}
 .info{background:var(--paper);max-width:min(500px,94vw);padding:clamp(14px,3vw,34px);font:15px/1.45 Arial;color:var(--ink)}
 .info h2{font-size:26px}
 .info .circle{float:right;font-size:22px}
-.info a,.reveal a{color:var(--wine);text-underline-offset:4px}
+.info a,.reveal a{color:var(--gold);text-underline-offset:4px}

@@ -12,8 +12,9 @@ export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
 export function unseen(manifest: Manifest, seen: Set<string>, excluded = new Set<string>()) {
   const removed = new Set(manifest.removed_ids);
   const ids = new Set(manifest.packs.flatMap(pack => pack.ids));
-  return shuffle([...ids].filter(id =>
-    !seen.has(id) && !excluded.has(id) && !removed.has(id)));
+  const available = (manifest.itinerary ?? [...ids]).filter(id =>
+    ids.has(id) && !seen.has(id) && !excluded.has(id) && !removed.has(id));
+  return manifest.itinerary ? available : shuffle(available);
 }
 
 export const optionsFor = (challenge: Challenge) => shuffle(challenge.options);

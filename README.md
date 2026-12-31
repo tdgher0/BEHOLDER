@@ -2,7 +2,9 @@
 
 [Enter the gallery](https://tdgher0.github.io/BEHOLDER/)
 
-Explore paintings and portraits through a question, a story and a link to the original image record. Tap an artwork to enlarge it.
+BEHOLDER opens with **Hidden Stories**, a guided tour of 12 works. Choose an answer, then use **Read more** to discover a second detail. Select **All works** to browse freely. Tour and collection progress are kept separately on this device.
+
+Explore hundreds of paintings and portraits, plus selected works on paper. A green check or red cross shows the result above the correct answer and its explanation. Tap the artwork to enlarge it, then tap a detail to zoom in or its caption for details and credits. Choose an answer to uncover the story behind the work. Progress stays in your browser.
 
 ## Run locally
 
@@ -10,7 +12,7 @@ Use Node 24. From `web/`, run `npm ci` and `npm run dev`. Build with `npm run bu
 
 ## Weekly releases
 
-[GitHub Actions](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml) runs Sundays at 04:17 UTC. The workflow collects up to 20 new works, checks the museum evidence and browser layout, saves verified packs and publishes the static gallery to GitHub Pages. A failed check leaves the previous release online. Use **Run workflow** for an extra release.
+[GitHub Actions](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml) runs Sundays at 04:17 UTC. The workflow collects up to 35 new works (25 Cleveland, five Rijksmuseum and five Met), checks the museum evidence and browser layout, saves verified packs and publishes the static gallery to GitHub Pages. A failed check leaves the previous release online. Use **Run workflow** for an extra release.
 
 | Directory | Contents |
 | --- | --- |
@@ -23,6 +25,8 @@ Use Node 24. From `web/`, run `npm ci` and `npm run dev`. Build with `npm run bu
 
 [Cleveland Museum of Art](https://www.clevelandart.org/open-access-api) and [The Met](https://www.metmuseum.org/hubs/open-access) supply open access records. [Rijksmuseum](https://data.rijksmuseum.nl/) images must carry the Public Domain Mark. The original exhibition also includes public-domain images from Wikimedia Commons. See the image source and rights links on each work. Images are resized and converted to WebP.
 
+The importer looks for distinct passages with historical context. It ranks scenes across cultures, uses artwork-specific questions where available and builds new questions from details named in museum text. Duplicate prompts, still lifes and records with only technical notes are skipped. The Met requires editorial notes in `featured.json`, so a weekly run can add zero works from that source.
+
 Checks confirm agreement with provider metadata. Providers can revise records. Report corrections or rights concerns through [Issues](https://github.com/tdgher0/BEHOLDER/issues) with the artwork URL.
 
 ## Verify or extend
@@ -31,7 +35,7 @@ Use Python 3.12 from the project root.
 
 ```sh
 python -m pip install -r exhibition/requirements.txt
-python -m exhibition --add 10
+python -m exhibition --add 25
 python -m exhibition.expand --each 5
 python -m exhibition.verify
 python -m pytest tests/test_exhibition.py

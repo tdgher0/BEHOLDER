@@ -1,3 +1,4 @@
+import { guided } from '../../../tour';
 import type { Discovery } from '../model/useDiscovery';
 
 export function GameStatus({ view, navigation }: Pick<Discovery, 'view' | 'navigation'>) {
@@ -13,6 +14,16 @@ export function GameStatus({ view, navigation }: Pick<Discovery, 'view' | 'navig
       <p>We couldn’t load a usable image or content pack. Your progress is safe.</p>
       <button className="primary" onClick={() => void navigation.init()} disabled={navigation.busy}>
         Try again <span>↻</span>
+      </button>
+    </section>
+  );
+  if (guided && view.stage === 'exhausted') return (
+    <section className="message">
+      <div className="eyebrow">Hidden Stories</div>
+      <h1>End of the tour</h1>
+      <a className="primary" href="?collection=all">Explore the collection →</a>
+      <button className="text-btn cycle-reset" onClick={() => void navigation.init(true)}>
+        Replay the tour
       </button>
     </section>
   );

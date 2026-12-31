@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { notes } from '../../../tour';
 import type { RoundState } from '../model/useRoundState';
 
 
@@ -7,14 +9,26 @@ export function StoryReveal({ view, busy, onNext }: {
   const challenge = view.challenge!;
   const correct = view.selected === challenge.correct_option_id;
   const { reveal } = challenge;
+  const note = notes[challenge.id];
+  const detail = reveal.detail ?? note?.detail;
+  const [reading, setReading] = useState(false);
+  const source = note?.source ?? reveal.sources[0].url;
   return (
     <section className="reveal" ref={view.revealRef} aria-live="polite">
-      <div className={'feedback ' + (correct ? 'positive' : 'neutral')}>
-        {correct ? '✓ You found it.' : 'The answer'}
+      <div role="status" className={'feedback ' + (correct ? 'positive' : 'negative')}>
+        {correct ? '✓ Correct' : '✕ Incorrect'}
       </div>
-      <h2>{challenge.options.find(o=>o.id===challenge.correct_option_id)?.text}</h2>
-      <p>{reveal.story}</p>
-      <a href={reveal.sources[0].url} target="_blank" rel="noreferrer">Explore the source ↗</a>
+      <h2>
+        {!correct && <span>Correct answer · </span>}
+        {challenge.options.find(o => o.id === challenge.correct_option_id)?.text}
+      </h2>
+      <p>{reading ? detail : reveal.story}</p>
+      <div className="story-links">
+        {detail && <button aria-pressed={reading} onClick={() => setReading(!reading)}>
+          {reading ? '← The answer' : 'Read more →'}
+        </button>}
+        <a href={source} target="_blank" rel="noreferrer">Story source ↗</a>
+      </div>
       <button aria-label="Next discovery" ref={view.nextRef} className="primary" onClick={onNext} disabled={busy}>
         {busy ? 'Loading…' : 'Next artwork'} <span aria-hidden="true">→</span>
       </button>

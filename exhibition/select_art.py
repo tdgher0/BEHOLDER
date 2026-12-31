@@ -17,14 +17,14 @@ def story(x):
             return field,s
 
 def acceptable(x):
-    if x['id'] in {154262,128393,155860,135311,148369,173658,87891}:return False
+    if x['id'] in {172929,140155,129218,154262,128393,155860,135311,148369,173658,87891}:return False
     im=(x.get('images') or {}).get('web')
     if x['type']!='Painting' or x['share_license_status']!='CC0' or not im:return False
     if not im['url'].startswith('https://openaccess-cdn.clevelandart.org/'):return False
     if not x.get('url','').startswith('https://clevelandart.org/art/'):return False
     if not x.get('title') or not x.get('creation_date','') or not x.get('technique','') or not place(x):return False
     if len(x.get('title',''))>55 or len(x.get('creation_date',''))>22 or not story(x):return False
-    if re.search(r'fragment|verso|^page|^folio|^leaf|^cover|^box|^frame|^tile|^bowl|^vase|^panel of|^fan |^album|^book |calligraphy|^text |^binding|^manuscript',x.get('title',''),re.I):return False
+    if re.search(r'still[ -]life|fragment|verso|^page|^folio|^leaf|^cover|^box|^frame|^tile|^bowl|^vase|^panel of|^fan |^album|^book |calligraphy|^text |^binding|^manuscript',x.get('title',''),re.I):return False
     return min(int(im['width']),int(im['height']))>=410 and .48<float(im['width'])/float(im['height'])<2
 
 def balanced(records):

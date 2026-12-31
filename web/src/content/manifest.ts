@@ -1,3 +1,4 @@
+import { guided, itinerary } from "../tour";
 import type { Manifest, Pack } from '../domain/types';
 import { cached, decode, remember, retrieve } from './cache';
 
@@ -19,7 +20,7 @@ function parseManifest(bytes: ArrayBuffer): Manifest {
     !Array.isArray(manifest.removed_ids) || !manifest.packs.every(validPack)) {
     throw new Error('Invalid manifest');
   }
-  return manifest;
+  return guided ? { ...manifest, itinerary } : manifest;
 }
 
 export async function loadManifest(_refresh = false): Promise<Manifest> {

@@ -30,7 +30,7 @@ export function useNavigation(view: RoundState, progress: ProgressModel,
   const init = (reset = false) => run(async () => {
     view.setStage('loading');
     const [manifest, saved] = await Promise.all([loadManifest(true), loadProgress()]);
-    const value = reset ? { ...saved, seen: [] } : saved;
+    const value = reset ? { seen: [], answered: 0, correct: 0 } : saved;
     progress.update(value, false);
     if (reset) await saveProgress(value);
     queue.reset(manifest, value.seen);

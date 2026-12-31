@@ -9,7 +9,7 @@ import { recovery } from './smoke/recovery.mjs';
 
 try {
   for (const scenario of [mobile, playtest, desktop, exhaustion, rotation, recovery]) {
-    await scenario(setup);
+    await scenario({...setup,base:setup.base+'/?collection=all'});
   }
 } finally {
   await setup.close();
