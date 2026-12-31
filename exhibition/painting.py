@@ -1,5 +1,6 @@
 import re
 from .india import PARTNERS
+from .africa import SOURCES
 from .worldwide import matches, SEARCHES
 from .holdings import MUSEUMS
 from .linked_data import ENTITIES, label, one, values, year
@@ -8,7 +9,7 @@ from .linked_data import ENTITIES, label, one, values, year
 def painting(q):
     affiliations = set(values(q, "P195")) & MUSEUMS.keys()
     if not affiliations and any(matches(q, region) for region in SEARCHES):
-        affiliations = set(values(q, "P195")) & PARTNERS.keys()
+        affiliations = set(values(q, "P195")) & (PARTNERS.keys() | SOURCES.keys())
         owner = one(q, "P195")
         if label(owner) and {"Q33506", "Q207694"}.intersection(values(owner, "P31")):
             affiliations.add(owner)
@@ -42,4 +43,4 @@ def painting(q):
     if "still life" in genre.lower():
         return
     return dict(title=title, artist=label(artist), date=str(date), medium="Painting",
-                museum=MUSEUMS.get(museum) or PARTNERS.get(museum) or label(museum), file=file)
+                museum=MUSEUMS.get(museum) or PARTNERS.get(museum) or label(museum) or SOURCES[museum], file=file)

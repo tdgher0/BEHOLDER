@@ -63,3 +63,7 @@ A dedicated daily search prioritizes paintings with India recorded as the countr
 ## Worldwide regional discovery
 
 Africa, Asia and South America each have a separate daily search and cursor. India retains its dedicated search. These searches run in rotation ahead of the museum queue. Each scans up to 288 records and accepts at most 25 within the shared daily limit. A work must have a matching origin or creation country, or an artist whose citizenship and birthplace country agree. Museum location alone does not qualify. See [country coverage](exhibition/countries.json) for the explicit geography used. Historical territories without matching modern evidence may be missed. The Cleveland feed also prioritizes matching cultural metadata.
+
+## African collections and subjects
+
+Alongside the country search, the daily job searches creation cities and historical territories, and artists with both African birthplace and work or historical citizenship records. A separate subject search covers depicted African places and portraits of people born there. Subject matches do not establish the artist's nationality or the painting's origin. See [the geographic index](exhibition/african_places.json) and [additional museum sources](exhibition/africa.py). These collections are searched through Wikidata and Commons. All additions pass the same story, attribution, public-domain and duplication checks before release.

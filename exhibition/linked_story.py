@@ -35,3 +35,12 @@ def compose(q, item):
             return dict(item, question=prompt, answers=answers, story=lead, detail=detail,
                         references=["https://www.wikidata.org/wiki/" + ref for ref in refs],
                         detail_index=refs.index(extra))
+
+    from .african_stories import profiles
+    for prompt, answers, lead, detail, subject in profiles(q, item):
+        if len(prompt) > 115 or len(lead) > 210 or len(detail) > 210:
+            continue
+        refs = [one(q, "P170"), subject, q]
+        return dict(item, question=prompt, answers=answers, story=lead, detail=detail,
+                    references=["https://www.wikidata.org/wiki/" + ref for ref in refs],
+                    detail_index=1)

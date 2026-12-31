@@ -1,5 +1,6 @@
 from urllib.parse import urlencode
 from .source import get
+from .africa import prepare_context
 from .india import WORLD, QUERY
 from .worldwide import ALL, SEARCHES, regional_page
 from .regions import PRIORITY, rotation
@@ -40,9 +41,7 @@ def prepare(ids):
     fetch({one(q, "P195") for q in ids if one(q, "P195") not in MUSEUMS})
     related = ("P180", "P144", "P88", "P608", "P135", "P1071", "P136")
     links = ("P1066", "P802", "P737", "P937", "P800", "P69")
-    subjects = [list(values(q, "P180"))[:3] for q in ids]
-    people = {v for group in subjects if len(group) > 1 for v in group}
-    fetch(people)
+    prepare_context(ids)
     refs = {v for q in ids for p in related for v in list(values(q, p))[:5]}
     refs.update(v for a in artists for p in links for v in list(values(a, p))[:4])
     refs.update(v for a in artists for p in ["P69", "P937"] for v in list(values(a, p))[:100])

@@ -1,17 +1,25 @@
 import json
 from .regional_query import page
+from .africa import SUBJECTS, local_match, subject_match
+from .african_search import discover_africa
 from pathlib import Path
 from .india import WORLD, connected, indian_record
 from .linked_data import one, values
 
 COUNTRIES = json.loads(Path(__file__).with_name("countries.json").read_text(encoding="utf8"))
 SEARCHES = {name: set(items) - {"Q668"} for name, items in COUNTRIES.items()}
+SEARCHES["African places"] = set()
+SEARCHES[SUBJECTS] = set()
 SEARCHES[WORLD] = {"Q668"}
 ALL = set.union(*SEARCHES.values())
 NAMES = {n for group in COUNTRIES.values() for n in group.values()} | {"China", "Korea"}
 
 
 def matches(q, region):
+    if region == SUBJECTS:
+        return subject_match(q)
+    if region == "African places":
+        return local_match(q)
     if region == WORLD:
         return connected(q)
     countries = SEARCHES[region]
@@ -28,5 +36,9 @@ def priority(record):
 
 
 def regional_page(endpoint, region, offset, size):
+    if region in (SUBJECTS, "African places"):
+        start, index = divmod(offset, 12 * size)
+        works = discover_africa(endpoint, region, start * 12 * size, 12 * size)
+        return works[index:index + size]
     ids = tuple(sorted(SEARCHES[region]))
     return page(endpoint, ids, offset, size)
