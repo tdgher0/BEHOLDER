@@ -11,3 +11,23 @@ def test_rotation():
     for pos, region in enumerate((INDIA, AFRICA, ASIA, SOUTH_AMERICA)):
         assert order[pos] in region
         assert rotation(MUSEUMS, 1)[pos] != order[pos]
+
+
+def test_india_search_requires_evidence(monkeypatch):
+    from exhibition import india
+    claims = {("work", "P170"): "artist", ("artist", "P19"): "city"}
+    monkeypatch.setattr(india, "one", lambda q, p: claims.get((q, p), ""))
+    monkeypatch.setattr(india, "values", lambda q, p: ["Q668"] if p == "P27" else [claims.get((q, p))])
+    assert not india.connected("work")
+    claims["city", "P17"] = "Q668"
+    assert india.connected("work")
+    claims.clear()
+    claims["work", "P1071"] = "Q668"
+    assert india.connected("work")
+
+
+def test_indian_series_caption():
+    from exhibition.india import caption
+    title = "Krishna in the garden, from a manuscript of the Bhagavata Purana"
+    assert caption(dict(title=title, culture=["India"])) == "Krishna in the garden"
+    assert caption(dict(title=title, culture=["France"])) == title

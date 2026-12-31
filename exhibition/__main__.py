@@ -1,20 +1,20 @@
 import argparse
 from datetime import datetime,timezone
 from .catalog import catalog
+from .audit import audit
 from .selection import ranked
+from .india import indian_record
 from .story_questions import compose
 from .media import batches
 from .questions import artist
 from .rounds import make
 from .check import read,verify
 from .publish import publish,ROOT
-
 def run(limit):
     old=list(read(ROOT))
     used={r['image']['source_page_url'] for r in old}
     notes={r['reveal']['story'] for r in old}
     hashes=[int(r['image']['phash'],16) for r in old]
-    from .audit import audit
     records=list(catalog())
     audit(old,records)
     prompts={r["question"] for r in old}
@@ -23,7 +23,7 @@ def run(limit):
     questions={x['id']: (x, compose(x,x['title']+' '+artist(x)))
                for x in ranked(records) if x['url'] not in used}
     candidates=[x for x,q in questions.values() if q and len(q[0])<=117]
-    for x,path in batches(candidates[:limit*2+20]):
+    for x,path in batches(sorted(candidates,key=indian_record,reverse=True)[:limit*2+20]):
         prompt,choices,lead,detail=questions[x['id']][1]
         if not path or prompt in prompts or lead in notes or x['url'] in used:continue
         row=make(x,path,('narrative',prompt,choices),now)

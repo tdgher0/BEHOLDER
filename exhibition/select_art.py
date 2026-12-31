@@ -1,4 +1,5 @@
 import re, html, random
+from .india import caption
 from collections import defaultdict
 
 def clean(text):
@@ -23,7 +24,7 @@ def acceptable(x):
     if not im['url'].startswith('https://openaccess-cdn.clevelandart.org/'):return False
     if not x.get('url','').startswith('https://clevelandart.org/art/'):return False
     if not x.get('title') or not x.get('creation_date','') or not x.get('technique','') or not place(x):return False
-    if len(x.get('title',''))>55 or len(x.get('creation_date',''))>22 or not story(x):return False
+    if not 1<=len(caption(x))<=55 or len(x.get('creation_date',''))>22 or not story(x):return False
     if re.search(r'still[ -]life|fragment|verso|^page|^folio|^leaf|^cover|^box|^frame|^tile|^bowl|^vase|^panel of|^fan |^album|^book |calligraphy|^text |^binding|^manuscript',x.get('title',''),re.I):return False
     return min(int(im['width']),int(im['height']))>=410 and .48<float(im['width'])/float(im['height'])<2
 

@@ -55,3 +55,7 @@ Transient museum API failures get up to three attempts with backoff. A linked co
 ## Regional discovery
 
 The daily queue starts with [26 additional collections](exhibition/regions.py) across India, Africa, East and Southeast Asia, and South America. It alternates regions and rotates the starting museum in each region every day. Collection location does not determine the origin of a painting. The same evidence, image rights and duplicate checks apply everywhere.
+
+## Indian art worldwide
+
+A dedicated daily search prioritizes paintings with India recorded as the country of origin or place of creation, plus artists with Indian citizenship and a birthplace linked to India. Holding museums can be abroad. Cleveland records use museum culture metadata, including paintings with a series credit after the work name. The catalogue title stays in the pack and image credit. All entries still require two sourced passages and the existing image, rights and duplicate checks.

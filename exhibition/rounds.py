@@ -2,6 +2,7 @@ from hashlib import sha256
 from PIL import Image
 import imagehash
 from .questions import artist
+from .india import caption
 from .select_art import clean,place,story
 
 def make(x,path,question,now):
@@ -21,7 +22,7 @@ def make(x,path,question,now):
         license_url='https://creativecommons.org/publicdomain/zero/1.0/',
         source_page_url=x['url'],source_file_url=x['images']['web']['url'],
         changes='Resized and converted to WebP.')
-    reveal=dict(work=work,artist=name,creator=name,title=work,date=x['creation_date'],
+    reveal=dict(work=caption(x),artist=name,creator=name,title=work,date=x['creation_date'],
         method=medium,story=note,sources=[source],culture=x['culture'][0],field=field)
     options=[dict(id=k,text=t) for k,t in zip('abcd',answers)]
     key='cma:'+str(x['id'])

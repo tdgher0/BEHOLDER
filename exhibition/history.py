@@ -1,5 +1,5 @@
 from .connections import named
-from .linked_data import one
+from .linked_data import one, label, year
 
 
 def histories(q, item):
@@ -28,3 +28,11 @@ def histories(q, item):
         for _, other in named(artist, prop):
             yield (f"{name} {phrase} {other}. Look again at “{title}”. "
                    "If you could watch one part of this painting take shape, where would you start?"), artist
+
+    if one(q, "P1071") == "Q668" and one(q, "P136") == "Q134307":
+        birth, death = label(one(artist, "P19")), label(one(artist, "P20"))
+        born, died = year(artist, "P569"), year(artist, "P570")
+        if birth and death and birth != death and born and died:
+            yield (f"{name} was born in {birth} in {born} and died in {death} in {died}. "
+                   f"This portrait dates to {item['date']}, between those two milestones. "
+                   "What detail of the sitter holds your gaze?"), artist

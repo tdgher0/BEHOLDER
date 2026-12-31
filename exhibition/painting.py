@@ -1,10 +1,13 @@
 import re
+from .india import PARTNERS, connected
 from .holdings import MUSEUMS
 from .linked_data import ENTITIES, label, one, values, year
 
 
 def painting(q):
     affiliations = set(values(q, "P195")) & MUSEUMS.keys()
+    if not affiliations and connected(q):
+        affiliations = set(values(q, "P195")) & PARTNERS.keys()
     if len(affiliations) != 1:
         return
     museum, artist = affiliations.pop(), one(q, "P170")
@@ -35,4 +38,4 @@ def painting(q):
     if "still life" in genre.lower():
         return
     return dict(title=title, artist=label(artist), date=str(date), medium="Painting",
-                museum=MUSEUMS[museum], file=file)
+                museum=MUSEUMS.get(museum) or PARTNERS[museum], file=file)

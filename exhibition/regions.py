@@ -44,4 +44,5 @@ def rotation(museums, day):
         start = day % len(keys)
         groups.append(keys[start:] + keys[:start])
     first = [k for group in zip_longest(*groups) for k in group if k in museums]
-    return first + [k for k in museums if k not in PRIORITY]
+    from .india import WORLD
+    return first + sorted((k for k in museums if k not in PRIORITY), key=lambda k: k != WORLD)

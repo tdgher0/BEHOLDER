@@ -15,7 +15,7 @@ def run():
     additions = []
     counts = dict.fromkeys(MUSEUMS, 0)
     pages = dict.fromkeys(MUSEUMS, 0)
-    pending = rotation(MUSEUMS, datetime.fromisoformat(now).toordinal())
+    pending = sorted(rotation(MUSEUMS, datetime.fromisoformat(now).toordinal()), key=lambda k: k != "india-world")
     retried = set()
     while pending and len(additions) < 115:
         museum = pending.pop(0)
@@ -38,7 +38,7 @@ def run():
         additions.extend(rows)
         counts[museum] += len(rows)
         if len(ids) == BATCH and pages[museum] < 12 and counts[museum] < 25:
-            pending.append(museum)
+            pending.insert(0 if museum == "india-world" else len(pending), museum)
     if not any(pages.values()):
         raise RuntimeError("All linked collection searches failed")
     print("Accepted by collection:", counts)

@@ -41,6 +41,8 @@ def sources(item, now):
 def search_batch(discover, museum, offset, used, name):
     ids = discover(museum, offset)
     fresh = [q for q in ids if "linked:" + q not in used]
-    matches = {q: item for q, item in catalogue(fresh) if item["museum"] == name}
+    from .india import WORLD, connected
+    matches = {q: item for q, item in catalogue(fresh)
+               if (connected(q) if museum == WORLD else item["museum"] == name)}
     print(name, len(ids), "records,", len(matches), "eligible", flush=True)
     return ids, matches
