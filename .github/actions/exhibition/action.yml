@@ -15,8 +15,8 @@ runs:
       shell: bash
       run: |
         python -m exhibition.scout
-        python -m exhibition --add 25
-        python -m exhibition.expand --each 5
+        python -m exhibition --add 60
+        python -m exhibition.expand --each 15
     - name: Check evidence, image rights and provenance
       shell: bash
       run: |

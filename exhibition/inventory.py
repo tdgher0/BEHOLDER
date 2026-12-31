@@ -7,7 +7,7 @@ from .publish import ROOT
 def inventory():
     rows = list(read(ROOT))
     used = {r.get("entity_id") for r in rows}
-    prompts = {s for r in rows for s in (r["question"], r["reveal"]["story"])}
+    prompts = {s for r in rows for s in (r["question"], r["reveal"]["story"], r["reveal"].get("detail"))}
     hashes = [int(r["image"]["phash"], 16) for r in rows]
     return used, prompts, hashes
 
@@ -15,7 +15,7 @@ def inventory():
 def select(candidates, prompts, hashes, now):
     for q, item in candidates.items():
         key = "linked:" + q
-        if item["question"] in prompts or item["story"] in prompts:
+        if item["detail"] in prompts or item["question"] in prompts or item["story"] in prompts:
             continue
         if not (pair := create(key, item, now)):
             continue
@@ -25,6 +25,13 @@ def select(candidates, prompts, hashes, now):
             continue
         international(row, item)
         hashes.append(h)
-        prompts.update([row["question"], item["story"]])
+        prompts.update([row["question"], item["story"], item["detail"]])
         print("Accepted", key, item["title"], flush=True)
-        return pair
+        yield pair
+
+
+def collect(candidates, prompts, hashes, now, used, limit):
+    from itertools import islice
+    rows = list(islice(select(candidates, prompts, hashes, now), limit))
+    used.update(row["entity_id"] for row, _ in rows)
+    return rows

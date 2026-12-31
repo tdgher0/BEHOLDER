@@ -19,7 +19,7 @@ def test_retry_only_failed_museum(monkeypatch, tmp_path):
     monkeypatch.setattr(scout, "Path", lambda _: path)
     monkeypatch.setattr(scout, "MUSEUMS", {"uffizi": "Florence", "prado": "Madrid"})
     monkeypatch.setattr(scout, "inventory", lambda: (set(), set(), []))
-    monkeypatch.setattr(scout, "catalogue", lambda _: [])
+    monkeypatch.setattr("exhibition.linked_images.catalogue", lambda _: [])
     discover = Mock(side_effect=[requests.ReadTimeout(), [], []])
     monkeypatch.setattr(scout, "discover", discover)
     scout.run()
@@ -35,3 +35,12 @@ def test_permanent_error(monkeypatch):
     with pytest.raises(requests.HTTPError):
         source.get("https://example.org/")
     get.assert_called_once()
+
+
+def test_multiple_works_with_limit(monkeypatch):
+    from exhibition import inventory
+    rows = [({"entity_id": str(i)}, None) for i in range(4)]
+    monkeypatch.setattr(inventory, "select", lambda *args: iter(rows))
+    used = set()
+    assert inventory.collect({}, set(), [], "", used, 3) == rows[:3]
+    assert used == {"0", "1", "2"}
