@@ -5,7 +5,7 @@ from .story_questions import compose
 def draft(key,x):
     if not x or len(x['title'])>44 or len(x['artist'])>32 or len(x['date'])>18:return
     if re.search(r'still[ -]life',x['title'],re.I):return
-    if key.startswith('collection:'):
+    if key.startswith(('collection:', 'linked:')):
         result=x['question'],x['answers'],x['story'],x['detail']
     else:
         record=dict(id=key,title=x['title'],description=x['note'])

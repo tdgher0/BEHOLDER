@@ -23,9 +23,9 @@ Use Node 24. From `web/`, run `npm ci` and `npm run dev`. Build with `npm run bu
 
 ## Additional collections
 
-Daily discovery searches public-domain Wikimedia Commons files by museum collection. It rotates through results for the National Palace Museum in Taipei, Victoria Memorial Hall in Kolkata, Museu Paulista in São Paulo, National Gallery of Victoria in Melbourne, the Uffizi, the Prado, the Art Institute of Chicago and the Louvre. See the Actions run summary for candidates. These are collection searches through Commons, not direct museum APIs.
+The daily job searches Wikidata by collection for the National Palace Museum in Taipei, Victoria Memorial Hall in Kolkata, Museu Paulista in São Paulo, National Gallery of Victoria in Melbourne, the Uffizi, the Prado, the Art Institute of Chicago and the Louvre painting department. It scans rotating batches of up to 24 records per collection and adds up to one qualifying painting per museum each day without manual approval. The eight introductory records remain in `exhibition/collections.json`.
 
-The eight collections require reviewed attribution and original stories in `exhibition/collections.json`. Daily expansion automatically imports approved entries, checks the Commons rights flags and source links, and rejects near-duplicates before release. Image credits point to Commons and the story button links to supporting research. Discovery results alone never enter playable packs.
+The importer uses linked claims about artists, sitters, patrons and exhibitions to write questions and short stories. Each passage has a source link. Commons must identify the matching JPEG as public domain. The job checks the original file revision, regenerates the text and answers from source data, and tests the gallery before release. These checks establish agreement with the cited records. They cannot rule out mistakes in those records. An empty batch adds nothing. An unavailable discovery feed can be skipped, but verification failures stop deployment.
 
 ## Sources and rights
 
@@ -41,10 +41,11 @@ Use Python 3.12 from the project root.
 
 ```sh
 python -m pip install -r exhibition/requirements.txt
+python -m exhibition.scout
 python -m exhibition --add 25
 python -m exhibition.expand --each 5
 python -m exhibition.verify
-python -m pytest tests/test_exhibition.py
+python -m pytest tests/test_exhibition.py tests/test_collections.py tests/test_linked.py
 ```
 
 Run `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e` and `node e2e/gallery.mjs` inside web for browser coverage.

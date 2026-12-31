@@ -1,43 +1,41 @@
-import os
 from datetime import datetime, timezone
-from urllib.parse import urlencode
+import json
+from pathlib import Path
 from requests import RequestException
-from .collections_api import API, RECORDS, eligible, get
+from .holdings import BATCH, MUSEUMS, discover
+from .linked_images import catalogue
+from .publish import publish
+from .inventory import inventory, select
 
-
-def candidates(category, day):
-    params = dict(action="query", format="json", generator="search", gsrnamespace=6,
-                  gsrsearch=f'deepcategory:"{category}"', gsrlimit=12,
-                  prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth=1280)
-    count = dict(action="query", format="json", list="search", srnamespace=6,
-                 srsearch=params["gsrsearch"], srlimit=1)
-    total = min(9996, get(API + urlencode(count))["query"]["searchinfo"]["totalhits"])
-    if not total:
-        return
-    params["gsroffset"] = (day % ((total + 11) // 12)) * 12
-    query = get(API + urlencode(params)).get("query", {})
-    known = {"File:" + item["file"] for item in RECORDS}
-    for page in query.get("pages", {}).values():
-        if page["title"] not in known and eligible(page.get("imageinfo", [{}])[0]):
-            yield int(page["pageid"])
-
-
-def report():
-    day = datetime.now(timezone.utc).date().toordinal()
-    lines = ["## Museum discoveries awaiting story and attribution review", ""]
-    for category, museum in dict((r["category"], r["museum"]) for r in RECORDS).items():
+def run():
+    used, prompts, hashes = inventory()
+    now = datetime.now(timezone.utc).isoformat()
+    path = Path("exhibition/cursors.json")
+    state = json.loads(path.read_bytes())
+    additions = []
+    completed = set()
+    for museum, name in MUSEUMS.items():
+        offset = state.get(museum, 0)
         try:
-            ids = list(candidates(category, day))
-            links = [f"[{i}](https://commons.wikimedia.org/?curid={i})" for i in ids]
-            result = " · ".join(links) or "No eligible images in this batch"
-        except (KeyError, RequestException, ValueError):
-            result = "Discovery unavailable"
-        lines.append(f"- **{museum}** — {result}")
-    print("\n".join(lines))
-    if "GITHUB_STEP_SUMMARY" in os.environ:
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as stream:
-            print("\n".join(lines), file=stream)
+            ids = discover(museum, offset)
+            fresh = [q for q in ids if "linked:" + q not in used]
+            candidates = {q: item for q, item in catalogue(fresh) if item["museum"] == name}
+        except (RequestException, KeyError, ValueError) as exc:
+            print("::warning::", name, "unavailable", type(exc).__name__, flush=True)
+            continue
+        completed.add(museum)
+        state[museum] = offset + BATCH if len(ids) == BATCH else 0
+        print(name, len(ids), "records,", len(candidates), "eligible", flush=True)
+        result = select(candidates, prompts, hashes, now)
+        if result:
+            additions.append(result)
+            used.add(result[0]["entity_id"])
+    if not completed:
+        raise RuntimeError("All eight collection searches failed")
+    if additions:
+        publish(additions, now)
+    path.write_text(json.dumps(state, sort_keys=True) + "\n", encoding="utf8")
 
 
 if __name__ == "__main__":
-    report()
+    run()

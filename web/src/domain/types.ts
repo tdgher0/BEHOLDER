@@ -16,6 +16,7 @@ export type ImageCredit = {
 };
 
 export type Reveal = {
+  detail_index?: number;
   detail?: string;
   culture?: string; work: string; artist: string; title: string; story: string;
   creator: string | null; date: string | null;

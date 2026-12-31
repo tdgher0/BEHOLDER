@@ -1,5 +1,5 @@
 from datetime import datetime,timezone
-from . import met,rijks
+from .linked_images import sources
 from .media import download
 from .publish import publish,ROOT
 from .check import read
@@ -27,5 +27,8 @@ def create(key,x,now):
         license='Public-domain' if x['rights']==PD else 'CC0-1.0',
         attribution=f"{x['title']} — {x['artist']}. {x['museum']}.")
     r['sources']=[dict(title=x['museum'],url=x.get('source',x['page']),retrieved_at=now)]
+    if key.startswith("linked:"):
+        r.update(sources=sources(x,now), detail_index=x["detail_index"])
+        im["source_revision"]=x["revision"]
     row.update(entity_id=key,id=sha256(key.encode()).hexdigest()[:24],reveal=r)
     return row,path

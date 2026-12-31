@@ -19,13 +19,17 @@ def commons(rows):
             and im['license_url']==PD and im['license']=='Public-domain'
             and unquote(im['source_file_url'])==unquote(f['url']),title)
 
-def international(row):
+def international(row,record=None):
     key=row['entity_id']
     name,num=key.split(':')
-    x={'met':met,'rijks':rijks,'collection':collections_api}[name].lookup(num)
+    x=record or {'met':met,'rijks':rijks,'collection':collections_api}[name].lookup(num)
     require(x,key)
     r,kind,prompt,answers=draft(key,x)
     im=row['image']
+    if name=="linked":
+        from .linked_images import sources
+        r.update(sources=sources(x,row["verified_at"]),detail_index=x["detail_index"])
+        require(im["source_revision"]==x["revision"],key)
     require(all(row['reveal'][k]==v for k,v in r.items()) and
         row['reveal']['sources'][0]['url']==x.get('source',x['page']) and
         im['source_page_url']==x['page'] and im['creator']==x['artist'] and

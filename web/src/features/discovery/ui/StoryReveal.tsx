@@ -12,7 +12,8 @@ export function StoryReveal({ view, busy, onNext }: {
   const note = notes[challenge.id];
   const detail = reveal.detail ?? note?.detail;
   const [reading, setReading] = useState(false);
-  const source = note?.source ?? reveal.sources[0].url;
+  const index = reading ? reveal.detail_index ?? 0 : 0;
+  const source = note?.source ?? reveal.sources[index].url;
   return (
     <section className="reveal" ref={view.revealRef} aria-live="polite">
       <div role="status" className={'feedback ' + (correct ? 'positive' : 'negative')}>

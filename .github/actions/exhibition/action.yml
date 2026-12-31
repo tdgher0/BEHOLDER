@@ -21,7 +21,7 @@ runs:
       shell: bash
       run: |
         python -m exhibition.verify
-        python -m pytest -q tests/test_exhibition.py tests/test_collections.py
+        python -m pytest -q tests/test_exhibition.py tests/test_collections.py tests/test_linked.py
     - name: Build and test the exhibition
       working-directory: web
       env:

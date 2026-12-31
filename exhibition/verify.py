@@ -4,11 +4,21 @@ from .featured import verify_feature
 from .check import read
 from .audit import audit
 from .catalog import catalog
+from .linked_images import catalogue
 from concurrent.futures import ThreadPoolExecutor
 
 def verify():
     rows=list(read(ROOT))
     audit(rows,catalog())
+    linked={(r.get("entity_id") or "")[7:]:r for r in rows
+            if (r.get("entity_id") or "").startswith("linked:")}
+    ids=list(linked)
+    for start in range(0,len(ids),24):
+        batch=ids[start:start+24]
+        fresh=dict(catalogue(batch))
+        for q in batch:
+            require(q in fresh,q)
+            international(linked[q],fresh[q])
     wiki=[]
     expected=set()
     with ThreadPoolExecutor(3) as pool:
@@ -21,6 +31,8 @@ def verify():
             url=im['source_page_url']
             if key.startswith('cma:'):
                 require(im['license_url']==CC0 and r['tags'][0]=='painting',key)
+            elif key.startswith("linked:"):
+                require(key[7:] in linked,key)
             elif key.startswith('featured:'):
                 verify_feature(r)
             elif key.startswith(('met:','rijks:','collection:')):
