@@ -1,4 +1,6 @@
 """Keep source modules small and reserve space below the Pages limit."""
+import os
+import re
 from pathlib import Path
 from subprocess import check_output
 
@@ -18,8 +20,23 @@ def check_modules():
 def check_site(root):
     if not (root / "index.html").is_file():
         raise SystemExit("Missing production build")
-    size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+    sizes = [p.stat().st_size for p in root.rglob("*") if p.is_file()]
+    if len(sizes) > 20_000 or max(sizes) > 25 * 1024**2:
+        raise SystemExit("Cloudflare Pages Free asset limit exceeded")
+    if len(sizes) >= 16_000:
+        print("::warning::Cloudflare Pages is at least 80% full")
+    size = sum(sizes)
     print(f"Pages build: {size:,} bytes")
+    target = os.getenv("CLOUDFLARE_SITE", "")
+    if target:
+        if not re.fullmatch(r"https://[a-z0-9-]+[.]pages[.]dev", target):
+            raise SystemExit("Expected a verified HTTPS pages.dev origin")
+        redirect = Path("web/github-redirect")
+        redirect.mkdir(exist_ok=True)
+        (redirect / "index.html").write_text(
+            f'<script>location.replace("{target}/"+location.search+location.hash)</script>'
+            f'<a href="{target}/">Open BEHOLDER</a>', encoding="utf8")
+        return
     if size >= 950_000_000:
         raise SystemExit("Pages safety threshold reached. Review storage before release.")
     if size >= 700_000_000:

@@ -33,7 +33,7 @@ jobs:
                 startsWith(github.event.head_commit.message, '[discover]') }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/dist
+          path: ${{ vars.CLOUDFLARE_SITE && 'web/github-redirect' || 'web/dist' }}
           retention-days: 1
   publish:
     needs: gallery

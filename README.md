@@ -81,4 +81,16 @@ Newly discovered works still pass the regular evidence, rights and duplicate che
 
 ## Release checks
 
-Run `python -m exhibition.release_checks` from the public checkout after building web/dist. CI enforces 49 lines per source module, warns at 700 MB and stops before publishing at 950 MB. The previous Pages release stays available if verification fails.
+Run `python -m exhibition.release_checks` from the public checkout after building web/dist. CI enforces 49 lines per source module, warns at 700 MB and stops before publishing at 950 MB while GitHub Pages hosts the gallery. The previous Pages release stays available if verification fails.
+
+## Cloudflare Pages Free
+
+GitHub Actions advances the verified branch only after release checks pass.
+Connect this repository to Cloudflare Pages with production branch `verified`,
+preview branches disabled, root `web`, build `npm run build`, output `dist`
+and Node 24. Keep automatic production builds enabled. Images are copied unchanged.
+Verify the Cloudflare URL, artwork count and quiz before setting the GitHub Actions
+repository variable `CLOUDFLARE_SITE` to the HTTPS pages.dev origin without a trailing slash.
+The next release publishes a small redirect on GitHub Pages preserving query and hash.
+Leave that variable unset for standalone GitHub hosting. Browser progress is origin-specific.
+CI warns at 16,000 files and blocks releases over 20,000 files or 25 MiB per file.

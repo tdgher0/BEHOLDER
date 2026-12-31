@@ -35,6 +35,8 @@ runs:
         node e2e/tour.mjs
         node e2e/gallery.mjs
     - name: Persist verified collection
+      env:
+        CLOUDFLARE_SITE: ${{ vars.CLOUDFLARE_SITE }}
       shell: bash
       run: |
         python -m exhibition.release_checks
@@ -43,5 +45,5 @@ runs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Expand the verified BEHOLDER collection'
-          git push origin HEAD:main
         fi
+        git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/verified
