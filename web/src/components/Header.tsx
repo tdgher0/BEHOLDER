@@ -1,9 +1,9 @@
 import { guided, itinerary } from '../tour';
-import manifest from '../../gallery/content/manifest.json';
+declare const __WORK_COUNT__: number;
 
 type Props = { discovered: number; betaLabel: string; onBeta: () => void };
 export function Header({ discovered, betaLabel, onBeta }: Props) {
-  const count = manifest.packs.reduce((n,p) => n+p.count,0);
+  const count = __WORK_COUNT__;
   const total = guided ? itinerary.length : count;
   return <header className="header">
     <a className="brand" href={import.meta.env.BASE_URL} aria-label="BEHOLDER home">

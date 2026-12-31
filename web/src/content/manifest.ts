@@ -28,7 +28,7 @@ export async function loadManifest(_refresh = false): Promise<Manifest> {
   try {
     const bytes = await retrieve(path, true);
     const manifest = parseManifest(bytes);
-    await remember(path, bytes);
+    void remember(path, bytes);
     return manifest;
   } catch (error) {
     const previous = await cached(path);

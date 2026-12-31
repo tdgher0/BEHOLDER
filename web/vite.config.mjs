@@ -1,6 +1,6 @@
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
-import {existsSync,readdirSync,lstatSync} from 'node:fs';
+import {readFileSync,readdirSync,lstatSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
@@ -20,4 +20,6 @@ function checkPublic(dir){
   }
 }
 checkPublic(selected);
-export default defineConfig({base:"./",plugins:[react()],publicDir:selected});
+const manifest = JSON.parse(readFileSync(path.join(selected, 'content/manifest.json'), 'utf8'));
+const count = manifest.packs.reduce((total, pack) => total + pack.count, 0);
+export default defineConfig({define: {__WORK_COUNT__: count}, base:"./",plugins:[react()],publicDir:selected});
