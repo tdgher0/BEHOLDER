@@ -35,8 +35,6 @@ runs:
         node e2e/tour.mjs
         node e2e/gallery.mjs
     - name: Persist verified collection
-      env:
-        CLOUDFLARE_SITE: ${{ vars.CLOUDFLARE_SITE }}
       shell: bash
       run: |
         python -m exhibition.release_checks

@@ -24,10 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        with: {python-version: '3.12'}
       - run: python -m pip install -r exhibition/requirements.txt
       - uses: ./.github/actions/exhibition
+        env: {CLOUDFLARE_SITE: '${{ vars.CLOUDFLARE_SITE }}'}
         with:
           expand: ${{ github.event_name == 'schedule' || inputs.expand == true ||
                 startsWith(github.event.head_commit.message, '[discover]') }}
