@@ -34,6 +34,7 @@ def indian_record(x):
 def caption(x):
     from .select_art import clean
     title = clean(x["title"])
-    if len(x["title"]) <= 55 or not indian_record(x):
+    from .worldwide import priority
+    if len(x["title"]) <= 55 or not priority(x):
         return title
     return re.split(r", (?:folio |page |painting \d+ )?from (?:a |an |the )?", title, 1)[0]

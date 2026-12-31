@@ -59,3 +59,7 @@ The daily queue starts with [26 additional collections](exhibition/regions.py) a
 ## Indian art worldwide
 
 A dedicated daily search prioritizes paintings with India recorded as the country of origin or place of creation, plus artists with Indian citizenship and a birthplace linked to India. Holding museums can be abroad. Cleveland records use museum culture metadata, including paintings with a series credit after the work name. The catalogue title stays in the pack and image credit. All entries still require two sourced passages and the existing image, rights and duplicate checks.
+
+## Worldwide regional discovery
+
+Africa, Asia and South America each have a separate daily search and cursor. India retains its dedicated search. These searches run in rotation ahead of the museum queue. Each scans up to 288 records and accepts at most 25 within the shared daily limit. A work must have a matching origin or creation country, or an artist whose citizenship and birthplace country agree. Museum location alone does not qualify. See [country coverage](exhibition/countries.json) for the explicit geography used. Historical territories without matching modern evidence may be missed. The Cleveland feed also prioritizes matching cultural metadata.

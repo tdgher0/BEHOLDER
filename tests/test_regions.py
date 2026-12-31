@@ -31,3 +31,17 @@ def test_indian_series_caption():
     title = "Krishna in the garden, from a manuscript of the Bhagavata Purana"
     assert caption(dict(title=title, culture=["India"])) == "Krishna in the garden"
     assert caption(dict(title=title, culture=["France"])) == title
+
+
+def test_country_matches_must_agree(monkeypatch):
+    from exhibition import worldwide as w
+    claims = {"P27": ["Q155"], "P17": ["Q17"]}
+    monkeypatch.setattr(w, "values", lambda q, p: claims.get(p, []))
+    monkeypatch.setattr(w, "one", lambda q, p: claims.get(p, [""])[0])
+    assert not w.matches("work", "South America")
+    claims["P17"] = ["Q155"]
+    assert w.matches("work", "South America")
+    claims["P495"] = ["Q17"]
+    assert w.matches("work", "Asia")
+    claims["P1071"] = ["Q258"]
+    assert w.matches("work", "Africa")

@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from .catalog import catalog
 from .audit import audit
 from .selection import ranked
-from .india import indian_record
+from .worldwide import priority
 from .story_questions import compose
 from .media import batches
 from .questions import artist
@@ -23,7 +23,7 @@ def run(limit):
     questions={x['id']: (x, compose(x,x['title']+' '+artist(x)))
                for x in ranked(records) if x['url'] not in used}
     candidates=[x for x,q in questions.values() if q and len(q[0])<=117]
-    for x,path in batches(sorted(candidates,key=indian_record,reverse=True)[:limit*2+20]):
+    for x,path in batches(sorted(candidates,key=priority,reverse=True)[:limit*2+20]):
         prompt,choices,lead,detail=questions[x['id']][1]
         if not path or prompt in prompts or lead in notes or x['url'] in used:continue
         row=make(x,path,('narrative',prompt,choices),now)

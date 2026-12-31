@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 from requests import RequestException
-from .holdings import BATCH, MUSEUMS, discover, rotation
+from .holdings import BATCH, MUSEUMS, discover, rotation, SEARCHES
 from .linked_images import search_batch
 from .publish import publish
 from .inventory import inventory, collect
@@ -15,7 +15,7 @@ def run():
     additions = []
     counts = dict.fromkeys(MUSEUMS, 0)
     pages = dict.fromkeys(MUSEUMS, 0)
-    pending = sorted(rotation(MUSEUMS, datetime.fromisoformat(now).toordinal()), key=lambda k: k != "india-world")
+    pending = sorted(rotation(MUSEUMS, datetime.fromisoformat(now).toordinal()), key=lambda k: k not in SEARCHES)
     retried = set()
     while pending and len(additions) < 115:
         museum = pending.pop(0)
@@ -38,7 +38,7 @@ def run():
         additions.extend(rows)
         counts[museum] += len(rows)
         if len(ids) == BATCH and pages[museum] < 12 and counts[museum] < 25:
-            pending.insert(0 if museum == "india-world" else len(pending), museum)
+            pending.insert(sum(k in SEARCHES for k in pending) if museum in SEARCHES else len(pending), museum)
     if not any(pages.values()):
         raise RuntimeError("All linked collection searches failed")
     print("Accepted by collection:", counts)
