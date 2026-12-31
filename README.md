@@ -78,3 +78,7 @@ The supplementary artist_archive.json contains editorial questions and stories
 from museum, foundation and auction records. Imports recheck the artist name,
 dates and geography, Commons public-domain metadata and exact file hash.
 Newly discovered works still pass the regular evidence, rights and duplicate checks.
+
+## Release checks
+
+Run `python -m exhibition.release_checks` from the public checkout after building web/dist. CI enforces 49 lines per source module, warns at 700 MB and stops before publishing at 950 MB. The previous Pages release stays available if verification fails.

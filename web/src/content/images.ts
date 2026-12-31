@@ -1,3 +1,4 @@
+import { locate } from './packIndex';
 import type { Challenge, Manifest } from '../domain/types';
 import { ROOT } from './cache';
 import { loadChallenge } from './packs';
@@ -27,9 +28,8 @@ async function preloadURL(url: string) {
 
 /** Hints overlap image and pack loading; verified packs still control display. */
 export async function loadRound(manifest: Manifest, id: string): Promise<ReadyRound | undefined> {
-  const pack = manifest.packs.find(item => item.ids.includes(id));
-  if (!pack) throw new Error('Missing challenge');
-  const hint = pack.image_hashes?.[pack.ids.indexOf(id)];
+  const { pack, position } = locate(manifest, id);
+  const hint = pack.image_hashes?.[position];
   const early = hint ? preloadURL(ROOT + 'media/' + hint + '.webp') : undefined;
   const challenge = await loadChallenge(manifest, id);
   if (hint && (challenge.image.sha256 !== hint || challenge.image.path !== `media/${hint}.webp`)) {

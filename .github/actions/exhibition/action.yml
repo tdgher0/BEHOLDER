@@ -37,6 +37,7 @@ runs:
     - name: Persist verified collection
       shell: bash
       run: |
+        python -m exhibition.release_checks
         git add web/gallery/content exhibition/cursors.json
         if ! git diff --cached --quiet; then
           git config user.name 'github-actions[bot]'

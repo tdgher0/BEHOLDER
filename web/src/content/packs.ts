@@ -1,3 +1,4 @@
+import { locate } from './packIndex';
 import type { Challenge, Manifest, Pack } from '../domain/types';
 import { isChallenge } from '../domain/validate';
 import { cached, decode, hash, remember, retrieve } from './cache';
@@ -29,8 +30,7 @@ async function readPack(pack: Pack): Promise<Challenge[]> {
 }
 
 export async function loadChallenge(manifest: Manifest, id: string): Promise<Challenge> {
-  const pack = manifest.packs.find(item => item.ids.includes(id));
-  if (!pack) throw new Error('Missing challenge');
+  const { pack } = locate(manifest, id);
   if (!packs.has(pack.path)) {
     if (packs.size >= 6) packs.delete(packs.keys().next().value!);
     packs.set(pack.path, readPack(pack).catch(error => {
