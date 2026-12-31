@@ -94,3 +94,10 @@ repository variable `CLOUDFLARE_SITE` to the HTTPS pages.dev origin without a tr
 The release workflow publishes a small redirect on GitHub Pages preserving query and hash.
 Leave that variable unset for standalone GitHub hosting. Browser progress is origin-specific.
 CI warns at 16,000 files and blocks releases over 20,000 files or 25 MiB per file.
+
+## Traffic and performance
+
+Cloudflare Pages injects Web Analytics in production. Check Workers & Pages
+> beholder > Metrics > Web Analytics. Keep the loader out of the app bundle
+to avoid duplicate visits. No custom visitor IDs, quiz answers or progress
+are submitted. Local builds and browser tests remain independent of analytics.
