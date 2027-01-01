@@ -1,0 +1,30 @@
+"""A scheduled retry may collect only if today's verified run was missed."""
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+STAMP = Path("exhibition/schedule.json")
+
+
+def due(event, today, stamp):
+    return event != "schedule" or stamp.get("day") != today
+
+
+def main():
+    event = os.getenv("GITHUB_EVENT_NAME")
+    today = datetime.now(timezone.utc).date().isoformat()
+    if not due(event, today, json.loads(STAMP.read_bytes())):
+        print("Scheduled collection already verified today. Skipping discovery.")
+        return
+    for task in ("exhibition.scout", "exhibition --add 60", "exhibition.expand --each 15"):
+        subprocess.run([sys.executable, "-m", *task.split()], check=True)
+    if event == "schedule":
+        stamp = dict(day=today, run=os.environ["GITHUB_RUN_ID"])
+        STAMP.write_text(json.dumps(stamp) + "\n", encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()
