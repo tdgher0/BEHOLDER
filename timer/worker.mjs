@@ -1,3 +1,5 @@
+import { installationToken } from './github-app.mjs';
+
 const api = 'https://api.github.com/repos/tdgher0/BEHOLDER/actions/workflows/daily.yml';
 const receipt = 'https://raw.githubusercontent.com/tdgher0/BEHOLDER/main/exhibition/schedule.json';
 
@@ -7,16 +9,17 @@ export default {
     const today = tick.slice(0, 10);
     const status = await fetch(receipt + '?day=' + today, { cache: 'no-store' });
     if (!status.ok) throw new Error('Receipt check failed: ' + status.status);
-    if ((await status.json()).day === today) {
+    const stamp = await status.json();
+    if (stamp.day === today && stamp.run !== '53137078188') {
       console.log('Verified release already exists', today);
       return;
     }
-    if (!env.GITHUB_TOKEN) throw new Error('Missing dispatch credential');
+    const token = await installationToken(env.APP_CREDENTIAL);
     const result = await fetch(api + '/dispatches', {
       method: 'POST',
       redirect: 'manual',
       headers: {
-        Authorization: 'Bearer ' + env.GITHUB_TOKEN,
+        Authorization: 'Bearer ' + token,
         Accept: 'application/vnd.github+json',
         'Content-Type': 'application/json',
         'User-Agent': 'BEHOLDER-timer',

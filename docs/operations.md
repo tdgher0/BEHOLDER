@@ -22,6 +22,6 @@ To recover, branch from main and restore web/gallery/content and exhibition/curs
 
 ## Cloudflare backup
 
-The scheduled-only Worker in timer/worker.mjs checks the public receipt every 15 minutes. It uses a BEHOLDER-only Actions write token in the encrypted GITHUB_TOKEN binding to request the daily workflow when needed. It has no HTTP route. Both schedulers share the same concurrency group and UTC receipt. The backup still depends on GitHub accepting workflow dispatches.
+The scheduled-only Worker in timer/worker.mjs checks the public receipt every 15 minutes. It uses a short-lived BEHOLDER-only Actions write token minted with the private GitHub App using the encrypted APP_CREDENTIAL binding to request the daily workflow when needed. It has no HTTP route. Both schedulers share the same concurrency group and UTC receipt. The backup still depends on GitHub accepting workflow dispatches.
 
-Deploy from timer with Wrangler and the checked-in configuration. Store the token only in the Worker secret settings. Rotate before expiration. Check the invocation logs for dispatch status, match the UTC tick in exhibition/schedule.json and open the linked run by ID. The confirm job compares the published manifest and hashes against verified. Never paste credentials in logs or tickets.
+Deploy from timer with Wrangler and the checked-in configuration. Keep the App key only in Worker secrets. Rotate if compromised. Installation tokens are issued on demand. Check the invocation logs for dispatch status, match the UTC tick in exhibition/schedule.json and open the linked run by ID. The confirm job compares the published manifest and hashes against verified. Never paste credentials in logs or tickets.
