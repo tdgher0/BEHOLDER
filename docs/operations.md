@@ -1,6 +1,6 @@
 # Running BEHOLDER
 
-Check [Actions](https://github.com/tdgher0/BEHOLDER/actions) for the **schedule** event. The 04:17 UTC run records the date and run ID in exhibition/schedule.json only when the gallery passes. At 10:17 UTC discovery retries if there is no success for today. Ordinary pushes and manual runs cannot certify a timer. Times are requests and jobs can queue.
+Check [Actions](https://github.com/tdgher0/BEHOLDER/actions) for the **schedule** event. The 04:17 UTC run records the date and run ID in exhibition/schedule.json only when the gallery passes. At 10:47 UTC discovery retries if there is no success for today. Ordinary pushes and manual runs cannot certify a timer. Times are requests and jobs can queue.
 
 The gallery summary shows net changes from the checkout, credit institutions, artists, exact-year centuries, single Wikidata citizenship where available, storage and linked-search skips. Missing or ambiguous evidence stays unknown. Country identifiers can appear without labels. Counts of skips include repeat candidate encounters. Reports are visible in public Actions logs. Cloudflare Web Analytics is a separate owner dashboard for traffic and performance.
 

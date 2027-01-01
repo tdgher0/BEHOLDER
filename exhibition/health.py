@@ -3,17 +3,19 @@ import json
 import hashlib
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 SITE = "https://beholderart.pages.dev/"
 
 
 def load(path):
-    with urlopen(SITE + path, timeout=25) as response:
+    agent = "BEHOLDER/1.0 (+https://github.com/tdgher0/BEHOLDER)"
+    request = Request(SITE + path, headers={"User-Agent": agent})
+    with urlopen(request, timeout=25) as response:
         return response.read()
 
 
-def check():
+def production():
     if b"BEHOLDER" not in load(""):
         raise ValueError("Missing gallery")
     manifest = json.loads(load("content/manifest.json"))
@@ -28,6 +30,9 @@ def check():
     if hashlib.sha256(load("content/" + image["path"])).hexdigest() != image["sha256"]:
         raise ValueError("Bad production image")
     print("Live gallery:", manifest["content_version"])
+
+
+def scheduled():
     stamp = json.loads(Path("exhibition/schedule.json").read_bytes())
     today = datetime.now(timezone.utc).date()
     if not stamp or (today - date.fromisoformat(stamp["day"])).days > 1:
@@ -35,4 +40,5 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    production()
+    scheduled()
