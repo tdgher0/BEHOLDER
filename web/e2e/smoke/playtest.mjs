@@ -7,8 +7,8 @@ export async function playtest({ makePage, base, ready }) {
   await trial.getByRole('button',{name:'Beta feedback'}).click();assert.equal(await trial.getByRole('textbox',{name:'Local playtest report'}).count(),0);
   await trial.getByRole('button',{name:'Start playtest'}).click();
   await trial.locator('.option').first().click();await trial.locator('.reveal').waitFor();
-  await trial.getByRole('button',{name:'Next discovery'}).click();await ready(trial);
-  await trial.getByRole('button',{name:'Skip image'}).click();await ready(trial);
+  await trial.getByRole('button',{name:'Next artwork'}).click();await ready(trial);
+  await trial.getByRole('button',{name:'Skip artwork'}).click();await ready(trial);
   await trial.getByRole('button',{name:'Beta: 2/15'}).click();
   await trial.getByLabel('Would you voluntarily play another 10 rounds?').selectOption('yes');
   await trial.getByLabel('What was the biggest issue, if any?').selectOption('no-issues');

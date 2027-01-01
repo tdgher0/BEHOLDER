@@ -6,6 +6,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .rotation import rotate
+
 STAMP = Path("exhibition/schedule.json")
 
 
@@ -19,6 +21,7 @@ def main():
     if not due(event, today, json.loads(STAMP.read_bytes())):
         print("Scheduled collection already verified today. Skipping discovery.")
         return
+    rotate()
     for task in ("exhibition.scout", "exhibition --add 60", "exhibition.expand --each 15"):
         subprocess.run([sys.executable, "-m", *task.split()], check=True)
     if event == "schedule":

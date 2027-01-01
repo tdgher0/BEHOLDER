@@ -36,7 +36,7 @@ export async function remember(path: string, bytes: ArrayBuffer) {
     await storage.put(ROOT + path, new Response(bytes));
     const keys = await storage.keys();
     for (const key of keys.slice(0, Math.max(0, keys.length - 60))) {
-      if (!key.url.endsWith('/manifest.json')) await storage.delete(key);
+      if (key.url.includes('/packs/')) await storage.delete(key);
     }
   } catch { /* Private-mode storage can be unavailable. */ }
 }

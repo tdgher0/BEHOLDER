@@ -5,7 +5,9 @@ import { database } from './database';
 export const emptyProgress = (): Progress => ({ seen: [], answered: 0, correct: 0 });
 
 
-const progressKey = guided ? 'hidden-stories-1' : 'current';
+declare const __CYCLE__: number;
+const mode = guided ? 'hidden-stories-1' : 'current';
+const progressKey = __CYCLE__ ? mode + "-" + __CYCLE__ : mode;
 let fallback = emptyProgress();
 
 export async function loadProgress(): Promise<Progress> {

@@ -1,3 +1,4 @@
+from .skips import skip
 from .international import create
 from .rights import international
 from .check import read
@@ -16,12 +17,15 @@ def select(candidates, prompts, hashes, now):
     for q, item in candidates.items():
         key = "linked:" + q
         if item["detail"] in prompts or item["question"] in prompts or item["story"] in prompts:
+            skip("Repeated text")
             continue
         if not (pair := create(key, item, now)):
+            skip("Image unavailable or invalid")
             continue
         row, _ = pair
         h = int(row["image"]["phash"], 16)
         if any((h ^ v).bit_count() < 7 for v in hashes):
+            skip("Visual duplicate")
             continue
         international(row, item)
         hashes.append(h)

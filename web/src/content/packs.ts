@@ -25,7 +25,7 @@ async function readPack(pack: Pack): Promise<Challenge[]> {
     new Set(rows.map(row => row.id)).size !== rows.length) {
     throw new Error('Invalid pack');
   }
-  await remember(pack.path, bytes);
+  void remember(pack.path, bytes);
   return rows;
 }
 

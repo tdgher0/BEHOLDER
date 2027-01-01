@@ -1,14 +1,16 @@
+import { useReconnect } from '../model/useReconnect';
 import { guided } from '../../../tour';
 import type { Discovery } from '../model/useDiscovery';
 
 export function GameStatus({ view, navigation }: Pick<Discovery, 'view' | 'navigation'>) {
+  useReconnect({ view, navigation });
   if (view.stage === 'loading') return (
     <section className="skeleton" aria-label="Loading next story" aria-busy="true">
       <div /><p>Finding something unexpected…</p>
     </section>
   );
   if (view.stage === 'error') return (
-    <section className="message">
+    <section className="message" role="alert">
       <div className="eyebrow">A brief pause</div>
       <h1>Something is still unseen.</h1>
       <p>We couldn’t load a usable image or content pack. Your progress is safe.</p>

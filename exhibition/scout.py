@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from requests import RequestException
 from .holdings import BATCH, MUSEUMS, discover, rotation, SEARCHES
-from .linked_images import search_batch
+from .search_batch import search_batch
 from .publish import publish
 from .inventory import inventory, collect
 

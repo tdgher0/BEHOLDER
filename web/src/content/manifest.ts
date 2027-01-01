@@ -24,7 +24,7 @@ function parseManifest(bytes: ArrayBuffer): Manifest {
 }
 
 export async function loadManifest(_refresh = false): Promise<Manifest> {
-  const path = 'manifest.json';
+  const path = guided && import.meta.env.PROD ? 'tour.json' : 'manifest.json';
   try {
     const bytes = await retrieve(path, true);
     const manifest = parseManifest(bytes);

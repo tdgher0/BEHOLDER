@@ -14,7 +14,7 @@ function checkPublic(dir){
     if(st.isDirectory()){
       if(!['content','content/packs','content/media'].includes(rel)) throw new Error('Unexpected public directory: '+rel);
       checkPublic(p);
-    } else if(!st.isFile() || !(/^content\/(?:packs\/[a-f0-9]{24}\.json|media\/[a-f0-9]{64}\.webp)$/.test(rel)||['_headers','content/manifest.json'].includes(rel))) {
+    } else if(!st.isFile() || !(/^content\/(?:packs\/[a-f0-9]{24}\.json|media\/[a-f0-9]{64}\.webp)$/.test(rel)||['_headers','content/manifest.json','eye.svg','touch.png','robots.txt','sitemap.xml'].includes(rel))) {
       throw new Error('Unexpected public asset: '+rel);
     }
   }
@@ -22,4 +22,19 @@ function checkPublic(dir){
 checkPublic(selected);
 const manifest = JSON.parse(readFileSync(path.join(selected, 'content/manifest.json'), 'utf8'));
 const count = manifest.packs.reduce((total, pack) => total + pack.count, 0);
-export default defineConfig({define: {__WORK_COUNT__: count}, base:"./",plugins:[react()],publicDir:selected});
+export default defineConfig({
+  define: { __WORK_COUNT__: count, __CYCLE__: manifest.cycle ?? 0 },
+  base: "./",
+  plugins: [react(), {
+    name: 'gallery-preview',
+    generateBundle() {
+      const tour = readFileSync(new URL('./src/tour.ts', import.meta.url), 'utf8');
+      const packs = manifest.packs.filter(pack => pack.ids.some(id => tour.includes(id)));
+      const index = JSON.stringify({ ...manifest, packs });
+      this.emitFile({ type: 'asset', fileName: 'content/tour.json', source: index });
+      const source = readFileSync(new URL('../docs/gallery.jpg', import.meta.url));
+      this.emitFile({ type: 'asset', fileName: 'gallery.jpg', source });
+    },
+  }],
+  publicDir: selected,
+});

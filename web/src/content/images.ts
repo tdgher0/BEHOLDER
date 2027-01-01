@@ -20,6 +20,7 @@ async function preloadURL(url: string) {
       return { src, decoded: image };
     } catch {
       image.removeAttribute('src');
+      if (!navigator.onLine) break;
     } finally {
       if (timer !== undefined) clearTimeout(timer);
     }

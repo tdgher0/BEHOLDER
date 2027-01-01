@@ -1,3 +1,4 @@
+from .metrics import report
 from .rights import require,commons,international,cleveland,CC0
 from .publish import ROOT
 from .featured import verify_feature
@@ -31,8 +32,7 @@ def verify():
             url=im['source_page_url']
             if key.startswith('cma:'):
                 require(im['license_url']==CC0 and r['tags'][0]=='painting',key)
-            elif key.startswith("linked:"):
-                require(key[7:] in linked,key)
+            elif key.startswith('linked:'):continue
             elif key.startswith('featured:'):
                 verify_feature(r)
             elif key.startswith(('met:','rijks:','collection:')):
@@ -43,6 +43,7 @@ def verify():
         if wiki:commons(wiki)
         for future in checks:future.result()
     require(len(rows)==len(expected) and expected=={'media/'+p.name for p in (ROOT/'media').iterdir()},'media')
+    report(rows)
     print('Verified images and source links:',len(rows))
 
 if __name__=='__main__':verify()

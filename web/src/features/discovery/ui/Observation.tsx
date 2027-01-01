@@ -20,12 +20,12 @@ export function Observation({ round, failed, onError, solved }: {
   const source = <a className="source" href={image.source_page_url} target="_blank"
     rel="noreferrer" onClick={e=>e.stopPropagation()}>Image source ↗</a>;
   return <section className="image-panel" aria-label="Artwork">
-    <button className="image-matte" aria-label="Enlarge artwork" onClick={()=>viewer.current?.showModal()}>
-      <img src={src} alt={alt} onError={onError} />
+    <button className="image-matte" aria-label="Enlarge artwork" aria-describedby="painting-description" onClick={()=>viewer.current?.showModal()}>
+      <img id="painting-description" src={src} alt={alt} onError={onError} />
       <span className="expand circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
     </button>
-    <div className="caption"><button className="caption-info" onClick={()=>info.current?.showModal()} aria-label="Artwork details and sources">
+    <div className="caption"><button className="caption-info" onClick={()=>info.current?.showModal()} title="Artwork details and sources">
       <span><em>{title}</em>{maker} · {reveal.date}</span><i>ⓘ</i></button>{source}</div>
     <DetailViewer viewer={viewer} src={src} alt={alt} source={source} />
     <dialog ref={info} className="info" aria-label="Artwork details">

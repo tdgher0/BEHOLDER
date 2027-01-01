@@ -36,13 +36,3 @@ def catalogue(ids):
 def sources(item, now):
     return [dict(title="Wikidata · " + url.split("/")[-1], url=url, retrieved_at=now)
             for url in item["references"]]
-
-
-def search_batch(discover, museum, offset, used, name):
-    ids = discover(museum, offset)
-    fresh = [q for q in ids if "linked:" + q not in used]
-    from .worldwide import SEARCHES, matches as belongs
-    matches = {q: item for q, item in catalogue(fresh)
-               if (belongs(q, museum) if museum in SEARCHES else item["museum"] == name)}
-    print(name, len(ids), "records,", len(matches), "eligible", flush=True)
-    return ids, matches

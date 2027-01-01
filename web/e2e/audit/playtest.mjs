@@ -7,8 +7,8 @@ export async function playtest(p, base) {
   await p.getByRole('button',{name:'Start playtest'}).click();
   for(let i=0;i<15;i++){
    const previous=await p.locator('.image-matte img').getAttribute('src');
-   if(i%5===4){await p.getByRole('button',{name:'Skip image'}).click()}
-   else {await p.locator('.option').first().click();await p.locator('.reveal').waitFor();await p.getByRole('button',{name:'Next discovery'}).click()}
+   if(i%5===4){await p.getByRole('button',{name:'Skip artwork'}).click()}
+   else {await p.locator('.option').first().click();await p.locator('.reveal').waitFor();await p.getByRole('button',{name:'Next artwork'}).click()}
    await p.waitForFunction(previous=>document.querySelector('.image-matte img')?.getAttribute('src')!==previous,previous);
    await ready();
   }

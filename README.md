@@ -66,8 +66,17 @@ Open the local URL printed by Vite. Use `npm run build` followed by `npm run pre
 
 ## Releases and provenance
 
-GitHub Actions runs discovery daily at **04:17 UTC**. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
+GitHub Actions runs discovery at **04:17 UTC** with a **10:17 UTC** recovery attempt. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
 
 Each work links to its source and image rights. The collection includes public-domain and CC0 material. Check the individual credit before reuse. To report a correction, [open an issue](https://github.com/tdgher0/BEHOLDER/issues/new) with the artwork title and source URL.
 
 [System architecture](docs/architecture.md) &nbsp; / &nbsp; [Sources and selection](docs/collection.md) &nbsp; / &nbsp; [Development and deployment](docs/development.md)
+
+
+## Maintaining the exhibition
+
+- [Requirements and acceptance checks](docs/requirements.md)
+- [Run reports, incident response, capacity and recovery](docs/operations.md)
+- [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+
+At 18,000 content files the next discovery starts a new collection from zero, restores the twelve guided paintings and imports fresh candidates. A failed rebuild leaves the previous release available. Git history retains previous editions.

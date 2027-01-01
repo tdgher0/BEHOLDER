@@ -13,8 +13,7 @@ runs:
     - name: Collect new museum records
       if: inputs.expand == 'true'
       shell: bash
-      run: |
-        python -m exhibition.daily
+      run: python -m exhibition.daily
     - name: Check evidence, image rights and provenance
       shell: bash
       run: |
@@ -27,6 +26,7 @@ runs:
       shell: bash
       run: |
         npm ci --no-audit --no-fund
+        npm run verify:deps
         npm test
         npm run build
         npm run test:e2e
@@ -42,4 +42,8 @@ runs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Expand the verified BEHOLDER collection'
         fi
-        git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/verified
+        refs=(HEAD:refs/heads/main HEAD:refs/heads/verified)
+        if git diff --diff-filter=D --name-only "$GITHUB_SHA" HEAD -- web/gallery/content/media | grep . >/dev/null; then
+          refs+=("$GITHUB_SHA:refs/tags/archive-$GITHUB_RUN_ID")
+        fi
+        git push --atomic origin "${refs[@]}"

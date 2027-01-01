@@ -7,6 +7,7 @@ type QueueState = {
 };
 
 export async function fillQueue(state: QueueState, current: () => boolean, notify: () => void) {
+  let failures = 0;
   while (current() && state.ready.length < state.limit && state.ids.length) {
     const id = state.ids.shift()!;
     try {
@@ -19,6 +20,8 @@ export async function fillQueue(state: QueueState, current: () => boolean, notif
     } catch {
       if (current()) state.skipped.add(id);
     }
+    failures = state.skipped.has(id) ? failures + 1 : 0;
     notify();
+    if (failures >= 4) break;
   }
 }

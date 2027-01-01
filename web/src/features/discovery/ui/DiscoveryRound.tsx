@@ -19,7 +19,7 @@ export function DiscoveryRound({ game }: { game: Discovery }) {
             <Question view={view} onAnswer={actions.answer} />
             <div className="below">
               <small>Choose one answer</small>
-              <button aria-label="Skip image" onClick={actions.skip} disabled={navigation.busy}>
+              <button aria-label="Skip artwork" onClick={actions.skip} disabled={navigation.busy}>
                 Skip artwork <span>→</span>
               </button>
             </div>

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from subprocess import check_output
 
-SOURCE = {".py", ".ts", ".tsx", ".js", ".mjs", ".css", ".html", ".yml", ".yaml"}
+SOURCE = {".py", ".ts", ".tsx", ".js", ".mjs", ".css", ".html", ".yml", ".yaml", ".svg", ".cjs"}
 
 
 def check_modules():
