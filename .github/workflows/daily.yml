@@ -1,0 +1,49 @@
+name: Daily museum timer
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions: {}
+concurrency:
+  group: daily-museum-timer
+  cancel-in-progress: false
+jobs:
+  due:
+    if: github.repository == 'tdgher0/BEHOLDER' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {contents: read}
+    outputs:
+      collect: ${{ steps.check.outputs.collect }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /exhibition/schedule.json
+      - id: check
+        run: |
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "Superseded by a newer commit. Waiting for the next timer."
+          elif [[ "$(jq -er '.day // empty' exhibition/schedule.json)" != "$(date -u +%F)" ]]; then
+            echo "collect=true" >> "$GITHUB_OUTPUT"
+          fi
+  release:
+    needs: due
+    if: needs.due.outputs.collect == 'true'
+    permissions: {contents: write, pages: write, id-token: write}
+    uses: ./.github/workflows/gallery.yml
+  confirm:
+    needs: release
+    permissions: {contents: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: verified
+          persist-credentials: false
+          sparse-checkout: |
+            exhibition
+            web/gallery/content/packs
+      - run: python -m exhibition.confirm
