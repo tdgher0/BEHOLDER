@@ -16,7 +16,8 @@ def due(event, today, stamp):
 
 
 def main():
-    event = os.getenv("GITHUB_EVENT_NAME")
+    trigger = os.getenv("GITHUB_EVENT_NAME")
+    event = "schedule" if os.getenv("GITHUB_WORKFLOW") == "Daily museum timer" else trigger
     today = datetime.now(timezone.utc).date().isoformat()
     if not due(event, today, json.loads(STAMP.read_bytes())):
         print("Scheduled collection already verified today. Skipping discovery.")
@@ -25,7 +26,10 @@ def main():
     for task in ("exhibition.scout", "exhibition --add 60", "exhibition.expand --each 15"):
         subprocess.run([sys.executable, "-m", *task.split()], check=True)
     if event == "schedule":
-        stamp = dict(day=today, run=os.environ["GITHUB_RUN_ID"])
+        stamp = dict(day=today, trigger=trigger, run=os.environ["GITHUB_RUN_ID"])
+        if trigger == "workflow_dispatch":
+            payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+            stamp["tick"] = payload["inputs"]["tick"]
         STAMP.write_text(json.dumps(stamp) + "\n", encoding="utf8")
 
 

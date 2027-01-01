@@ -27,7 +27,7 @@ jobs:
       - uses: ./.github/actions/exhibition
         env: {CLOUDFLARE_SITE: '${{ vars.CLOUDFLARE_SITE }}'}
         with:
-          expand: ${{ github.event_name == 'schedule' || inputs.expand == true ||
+          expand: ${{ github.workflow == 'Daily museum timer' || inputs.expand == true ||
                 startsWith(github.event.head_commit.message, '[discover]') }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:

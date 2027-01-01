@@ -1,5 +1,8 @@
 name: Daily museum timer
 on:
+  workflow_dispatch:
+    inputs:
+      tick: {type: string, required: true}
   schedule:
     - cron: '7,22,37,52 * * * *'
 permissions: {}
@@ -10,7 +13,6 @@ jobs:
   due:
     if: github.repository == 'tdgher0/BEHOLDER' && !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 3
     permissions: {contents: read}
     outputs:
       collect: ${{ steps.check.outputs.collect }}
@@ -19,8 +21,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /exhibition/schedule.json
+          sparse-checkout: exhibition
       - id: check
         run: |
           if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
@@ -43,7 +44,5 @@ jobs:
         with:
           ref: verified
           persist-credentials: false
-          sparse-checkout: |
-            exhibition
-            web/gallery/content/packs
+          sparse-checkout: "exhibition\nweb/gallery/content/packs"
       - run: python -m exhibition.confirm

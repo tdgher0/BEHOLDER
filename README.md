@@ -66,7 +66,7 @@ Open the local URL printed by Vite. Use `npm run build` followed by `npm run pre
 
 ## Releases and provenance
 
-The [daily timer](https://github.com/tdgher0/BEHOLDER/actions/workflows/daily.yml) checks every 15 minutes for a missing verified discovery on the current UTC date. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
+The [daily timer](https://github.com/tdgher0/BEHOLDER/actions/workflows/daily.yml) checks every 15 minutes for a missing verified discovery on the current UTC date. The [Cloudflare backup](timer/worker.mjs) can request the same daily check independently. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
 
 Each work links to its source and image rights. The collection includes public-domain and CC0 material. Check the individual credit before reuse. To report a correction, [open an issue](https://github.com/tdgher0/BEHOLDER/issues/new) with the artwork title and source URL.
 
