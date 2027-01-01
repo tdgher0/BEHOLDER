@@ -1,103 +1,73 @@
 # BEHOLDER
 
-[Enter the gallery](https://beholder-e1j.pages.dev/)
+**[Visit beholderart.pages.dev](https://beholderart.pages.dev/)** &nbsp; / &nbsp; [Explore the full collection](https://beholderart.pages.dev/?collection=all) &nbsp; / &nbsp; [Daily release checks](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml)
 
-BEHOLDER opens with **Hidden Stories**, a guided tour of 12 works. Choose an answer, then use **Read more** to discover a second detail. Select **All works** to browse freely. Tour and collection progress are kept separately on this device.
+BEHOLDER is an interactive art exhibition. Each round pairs a painting with a question about the work, its maker or the people who first saw it. Look closely, choose one of four answers, then uncover the story and follow the evidence back to its source.
 
-Explore hundreds of paintings and portraits, plus selected works on paper. A green check or red cross shows the result above the correct answer and its explanation. Tap the artwork to enlarge it, then tap a detail to zoom in or its caption for details and credits. Choose an answer to uncover the story behind the work. Progress stays in your browser.
+[![The guided tour showing Heart of the Andes alongside a question about how visitors explored the painting](docs/gallery.jpg)](https://beholderart.pages.dev/)
 
-## Run locally
+*Frederic Edwin Church, [Heart of the Andes](https://www.metmuseum.org/art/collection/search/10481), 1859. The Metropolitan Museum of Art, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
-Use Node 24. From `web/`, run `npm ci` and `npm run dev`. Build with `npm run build`.
+## Inside the exhibition
 
-## Daily releases
+- **Hidden Stories** opens with a guided sequence of 12 works. The first question asks what Church suggested visitors use to explore his enormous landscape.
+- **The Collection** shuffles more than 1,200 works. Zoom into details, skip a work or return later on the same browser.
+- **After each answer**, a green check or red cross shows the result above the explanation. Read more for a second passage or open the image credit and sources.
 
-[GitHub Actions](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml) runs daily at 04:17 UTC. The workflow collects up to 60 from Cleveland and up to 15 per other original feed, checks the museum evidence and browser layout, saves verified packs and publishes the static gallery to GitHub Pages. A failed check leaves the previous release online. Use **Run workflow** for an extra release.
+## How it works
 
-| Directory | Contents |
-| --- | --- |
-| [web/src](web/src) | React exhibition |
-| [web/gallery](web/gallery) | Image files, checked packs and manifest |
-| [exhibition](exhibition) | Museum adapters, questions and rights checks |
-| [tests](tests) and [web/e2e](web/e2e) | Integrity and browser tests |
+The browser loads a static exhibition. A separate Python pipeline searches museum collections, prepares questions and checks the evidence behind each release. Visitors can play without an account or a connection to a museum API.
 
-## Additional collections
-
-The daily job searches Wikidata by collection for the National Palace Museum in Taipei, Victoria Memorial Hall in Kolkata, Museu Paulista in São Paulo, National Gallery of Victoria in Melbourne, the Uffizi, the Prado, the Art Institute of Chicago and the Louvre painting department. Linked searches also cover the Met, Rijksmuseum and National Gallery of Art in Washington. Each day the job rotates through up to 12 pages of 24 records per museum, accepting at most 25 per collection and 115 across linked searches. Eligibility, rights and uniqueness determine actual totals. The eight introductory records remain in `exhibition/collections.json`.
-
-The importer uses linked claims about artists, sitters, patrons and exhibitions to write questions and short stories. Each passage has a source link. Commons must identify the matching JPEG as public domain. The job checks the original file revision, regenerates the text and answers from source data, and tests the gallery before release. These checks establish agreement with the cited records. They cannot rule out mistakes in those records. An empty batch adds nothing. An unavailable discovery feed can be skipped, but verification failures stop deployment.
-
-## Sources and rights
-
-[Cleveland Museum of Art](https://www.clevelandart.org/open-access-api) and [The Met](https://www.metmuseum.org/hubs/open-access) supply open access records. [Rijksmuseum](https://data.rijksmuseum.nl/) images must carry the Public Domain Mark. The original exhibition also includes public-domain images from Wikimedia Commons. See the image source and rights links on each work. Images are resized and converted to WebP.
-
-The importer looks for distinct passages with historical context. It ranks scenes across cultures, uses artwork-specific questions where available and builds new questions from details named in museum text. Duplicate prompts, still lifes and records with only technical notes are skipped. The Met requires editorial notes in `featured.json`, so a daily run can add zero works from that source.
-
-Checks confirm agreement with provider metadata. Providers can revise records. Report corrections or rights concerns through [Issues](https://github.com/tdgher0/BEHOLDER/issues) with the artwork URL.
-
-## Verify or extend
-
-Use Python 3.12 from the project root.
-
-```sh
-python -m pip install -r exhibition/requirements.txt
-python -m exhibition.scout
-python -m exhibition --add 60
-python -m exhibition.expand --each 15
-python -m exhibition.verify
-python -m pytest tests/test_exhibition.py tests/test_collections.py tests/test_linked.py
+```mermaid
+flowchart LR
+  A[Museum APIs and archives] --> C[Python importer]
+  B[Wikidata and Commons] --> C
+  C --> D[Check rights, sources and duplicates]
+  D --> E[Build packs and test the gallery]
+  E --> F[Verified Git branch]
+  F --> G[Cloudflare Pages]
+  G --> H[React gallery]
+  H --> I[Progress in IndexedDB]
 ```
 
-Run `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e` and `node e2e/gallery.mjs` inside web for browser coverage.
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Exhibition | React 19, TypeScript, CSS | Responsive gallery, zoom, answers and story panels |
+| Browser data | JSON, WebP, Web Crypto, IndexedDB | Pack verification, image preloading and local progress |
+| Content | Python 3.12, Requests, Pillow, ImageHash | Museum adapters, image preparation and duplicate detection |
+| Quality | pytest, Node test runner, Playwright | Evidence rules, quiz behavior and browser layouts |
+| Delivery | Node 24, Vite 6, GitHub Actions, Cloudflare Pages | Static build, daily checks and production hosting |
 
-Transient museum API failures get up to three attempts with backoff. A linked collection still unavailable after a timeout gets one more pass at the same offset after the other museums. Failed searches retain their position. Published records must still pass verification.
+## Run the gallery locally
 
-## Regional discovery
+Install Node.js 24 and Git. The gallery data is included in the checkout.
 
-The daily queue starts with [26 additional collections](exhibition/regions.py) across India, Africa, East and Southeast Asia, and South America. It alternates regions and rotates the starting museum in each region every day. Collection location does not determine the origin of a painting. The same evidence, image rights and duplicate checks apply everywhere.
+```sh
+git clone https://github.com/tdgher0/BEHOLDER.git
+cd BEHOLDER/web
+npm ci
+npm run dev
+```
 
-## Indian art worldwide
+Open the local URL printed by Vite. Use `npm run build` followed by `npm run preview` to try the production build.
 
-A dedicated daily search prioritizes paintings with India recorded as the country of origin or place of creation, plus artists with Indian citizenship and a birthplace linked to India. Holding museums can be abroad. Cleveland records use museum culture metadata, including paintings with a series credit after the work name. The catalogue title stays in the pack and image credit. All entries still require two sourced passages and the existing image, rights and duplicate checks.
+## Navigate the repository
 
-## Worldwide regional discovery
+| Path | Start here to change |
+| --- | --- |
+| [web/src/app](web/src/app) and [components](web/src/components) | App composition and shared controls |
+| [web/src/features/discovery](web/src/features/discovery) | Round state, navigation and artwork display |
+| [web/src/domain](web/src/domain) | Scoring, selection, types and validation |
+| [web/src/content](web/src/content) and [persistence](web/src/persistence) | Pack loading, the image queue and saved progress |
+| [web/gallery/content](web/gallery/content) | Published manifest, content packs and images |
+| [exhibition](exhibition) | Content discovery, editorial records and verification |
+| [tests](tests), [web/test](web/test) and [web/e2e](web/e2e) | Python, frontend and browser tests |
+| [.github](.github) | Scheduled importer and deployment workflow |
 
-Africa, Asia and South America each have a separate daily search and cursor. India retains its dedicated search. These searches run in rotation ahead of the museum queue. Each scans up to 288 records and accepts at most 25 within the shared daily limit. A work must have a matching origin or creation country, or an artist whose citizenship and birthplace country agree. Museum location alone does not qualify. See [country coverage](exhibition/countries.json) for the explicit geography used. Historical territories without matching modern evidence may be missed. The Cleveland feed also prioritizes matching cultural metadata.
+## Releases and provenance
 
-## African collections and subjects
+GitHub Actions runs discovery daily at **04:17 UTC**. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
 
-Alongside the country search, the daily job searches creation cities and historical territories, and artists with both African birthplace and work or historical citizenship records. A separate subject search covers depicted African places and portraits of people born there. Subject matches do not establish the artist's nationality or the painting's origin. See [the geographic index](exhibition/african_places.json) and [additional museum sources](exhibition/africa.py). These collections are searched through Wikidata and Commons. All additions pass the same story, attribution, public-domain and duplication checks before release.
+Each work links to its source and image rights. The collection includes public-domain and CC0 material. Check the individual credit before reuse. To report a correction, [open an issue](https://github.com/tdgher0/BEHOLDER/issues/new) with the artwork title and source URL.
 
-## African artists
-
-The daily worldwide search prioritizes creators whose citizenship and birthplace
-country agree. A sitter or landscape alone cannot qualify a creator. This conservative
-rule can miss artists with incomplete records or cross-border histories.
-
-The supplementary artist_archive.json contains editorial questions and stories
-from museum, foundation and auction records. Imports recheck the artist name,
-dates and geography, Commons public-domain metadata and exact file hash.
-Newly discovered works still pass the regular evidence, rights and duplicate checks.
-
-## Release checks
-
-Run `python -m exhibition.release_checks` from the public checkout after building web/dist. CI enforces 49 lines per source module, warns at 700 MB and stops before publishing at 950 MB while GitHub Pages hosts the gallery. The previous Pages release stays available if verification fails.
-
-## Cloudflare Pages Free
-
-GitHub Actions advances the verified branch only after release checks pass.
-Cloudflare Pages uses production branch `verified`,
-preview branches disabled, root `web`, build `npm run build`, output `dist`
-and Node 24. Keep automatic production builds enabled. Images are copied unchanged.
-Verify the Cloudflare URL, artwork count and quiz before setting the GitHub Actions
-repository variable `CLOUDFLARE_SITE` to the HTTPS pages.dev origin without a trailing slash.
-The release workflow publishes a small redirect on GitHub Pages preserving query and hash.
-Leave that variable unset for standalone GitHub hosting. Browser progress is origin-specific.
-CI warns at 16,000 files and blocks releases over 20,000 files or 25 MiB per file.
-
-## Traffic and performance
-
-Cloudflare Pages injects Web Analytics in production. Check Workers & Pages
-> beholder > Metrics > Web Analytics. Keep the loader out of the app bundle
-to avoid duplicate visits. No custom visitor IDs, quiz answers or progress
-are submitted. Local builds and browser tests remain independent of analytics.
+[System architecture](docs/architecture.md) &nbsp; / &nbsp; [Sources and selection](docs/collection.md) &nbsp; / &nbsp; [Development and deployment](docs/development.md)
