@@ -14,7 +14,7 @@ export default {
     if (!env.GITHUB_TOKEN) throw new Error('Missing dispatch credential');
     const result = await fetch(api + '/dispatches', {
       method: 'POST',
-      redirect: 'error',
+      redirect: 'manual',
       headers: {
         Authorization: 'Bearer ' + env.GITHUB_TOKEN,
         Accept: 'application/vnd.github+json',
