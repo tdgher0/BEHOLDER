@@ -48,7 +48,7 @@ python -m exhibition.expand --each 15
 
 ## Production
 
-The [gallery workflow](../.github/workflows/gallery.yml) is called by the [timer](../.github/workflows/daily.yml) until one scheduled discovery succeeds per UTC date. Choose **Run workflow** on main to start an extra run. Leave expansion enabled to discover works or disable it for validation only. Ordinary pushes validate existing content. A commit subject starting with `[discover]` also triggers collection.
+The [gallery workflow](../.github/workflows/gallery.yml) is called by the [timer](../.github/workflows/daily.yml) for one scheduled discovery per UTC month. Choose **Run workflow** on main to start an extra run. Leave expansion enabled to discover works or disable it for validation only. Ordinary pushes validate existing content. A commit subject starting with `[discover]` also triggers collection.
 
 1. The [composite action](../.github/actions/exhibition/action.yml) validates the content and runs browser tests. It commits changed content and cursors, then pushes main and verified atomically.
 2. Cloudflare Pages watches `verified` with root `web`, command `npm run build` and output `dist`. The primary project is `beholderart`. Keep automatic production builds enabled and previews disabled.

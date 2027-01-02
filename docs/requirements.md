@@ -10,7 +10,7 @@ Visitors can study art without registering, on a phone or desktop. Operators pub
 | Keyboard control and accessible labels | accessibility.mjs tests three engines and axe WCAG A/AA rules |
 | Survive image outages and failed storage | smoke/recovery.mjs, smoke/exhaustion.mjs and online recovery in accessibility.mjs |
 | Preserve provenance, uniqueness and rights | exhibition.verify, tests and pack checksums |
-| One daily scheduled import with recovery | exhibition.daily, schedule.json and Production health |
+| One monthly scheduled import with recovery | exhibition.daily, schedule.json and Production health |
 | Free static hosting, bounded active content and 49-line modules | test_rotation.py and exhibition.release_checks |
 | Track startup performance | npm run test:perf, compare median results on the same device and network profile |
 

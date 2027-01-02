@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 from .skips import skip
 from .international import create
 from .rights import international
@@ -8,6 +10,7 @@ from .publish import ROOT
 def inventory():
     rows = list(read(ROOT))
     used = {r.get("entity_id") for r in rows}
+    used.update(json.loads(Path("exhibition/quarantine.json").read_bytes()))
     prompts = {s for r in rows for s in (r["question"], r["reveal"]["story"], r["reveal"].get("detail"))}
     hashes = [int(r["image"]["phash"], 16) for r in rows]
     return used, prompts, hashes

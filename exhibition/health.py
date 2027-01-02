@@ -1,7 +1,7 @@
 """Validate production content and the latest scheduled release."""
 import json
 import hashlib
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -35,8 +35,11 @@ def production():
 def scheduled():
     stamp = json.loads(Path("exhibition/schedule.json").read_bytes())
     today = datetime.now(timezone.utc).date()
-    if not stamp or (today - date.fromisoformat(stamp["day"])).days > 1:
-        raise ValueError("Missing scheduled release in the last two UTC dates")
+    first = today.replace(day=1)
+    if today.day <= 3:
+        first = (first - timedelta(days=1)).replace(day=1)
+    if not stamp or not first <= date.fromisoformat(stamp["day"]) <= today:
+        raise ValueError("Missing scheduled release for the monthly deadline")
 
 
 if __name__ == "__main__":

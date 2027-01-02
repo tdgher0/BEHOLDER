@@ -3,8 +3,10 @@ from .source import get,PD,CC0
 from . import met,rijks,collections_api
 from .world import draft
 
+from .exceptions import Unverified
+
 def require(ok,identity):
-    if not ok:raise ValueError('Unverified source or rights: '+str(identity))
+    if not ok:raise Unverified('Unverified source or rights: '+str(identity))
 
 def commons(rows):
     titles=[unquote(r['image']['source_page_url'].split('/wiki/')[-1]) for r in rows]

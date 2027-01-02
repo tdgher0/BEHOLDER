@@ -6,12 +6,12 @@ const receipt = 'https://raw.githubusercontent.com/tdgher0/BEHOLDER/main/exhibit
 export default {
   async scheduled(controller, env) {
     const tick = new Date(controller.scheduledTime).toISOString();
-    const today = tick.slice(0, 10);
-    const status = await fetch(receipt + '?day=' + today, { cache: 'no-store' });
+    const month = tick.slice(0, 7);
+    const status = await fetch(receipt + '?month=' + month, { cache: 'no-store' });
     if (!status.ok) throw new Error('Receipt check failed: ' + status.status);
     const stamp = await status.json();
-    if (stamp.day === today && stamp.run !== '53137078188') {
-      console.log('Verified release already exists', today);
+    if (stamp.month === month) {
+      console.log('Verified release already exists', month);
       return;
     }
     const token = await installationToken(env.APP_CREDENTIAL);
@@ -27,6 +27,6 @@ export default {
       body: JSON.stringify({ ref: 'main', inputs: { tick } }),
     });
     if (!result.ok) throw new Error('GitHub dispatch failed: ' + result.status);
-    console.log('Requested daily check', today, result.status);
+    console.log('Requested monthly check', month, result.status);
   },
 };

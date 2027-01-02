@@ -1,6 +1,6 @@
 # BEHOLDER
 
-**[Visit beholderart.pages.dev](https://beholderart.pages.dev/)** &nbsp; / &nbsp; [Explore the full collection](https://beholderart.pages.dev/?collection=all) &nbsp; / &nbsp; [Daily release checks](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml)
+**[Visit beholderart.pages.dev](https://beholderart.pages.dev/)** &nbsp; / &nbsp; [Explore the full collection](https://beholderart.pages.dev/?collection=all) &nbsp; / &nbsp; [Monthly release checks](https://github.com/tdgher0/BEHOLDER/actions/workflows/gallery.yml)
 
 BEHOLDER is an interactive art exhibition. Each round pairs a painting with a question about the work, its maker or the people who first saw it. Look closely, choose one of four answers, then uncover the story and follow the evidence back to its source.
 
@@ -36,7 +36,7 @@ flowchart LR
 | Browser data | JSON, WebP, Web Crypto, IndexedDB | Pack verification, image preloading and local progress |
 | Content | Python 3.12, Requests, Pillow, ImageHash | Museum adapters, image preparation and duplicate detection |
 | Quality | pytest, Node test runner, Playwright | Evidence rules, quiz behavior and browser layouts |
-| Delivery | Node 24, Vite 6, GitHub Actions, Cloudflare Pages | Static build, daily checks and production hosting |
+| Delivery | Node 24, Vite 6, GitHub Actions, Cloudflare Pages | Static build, monthly checks and production hosting |
 
 ## Run the gallery locally
 
@@ -66,7 +66,7 @@ Open the local URL printed by Vite. Use `npm run build` followed by `npm run pre
 
 ## Releases and provenance
 
-The [daily timer](https://github.com/tdgher0/BEHOLDER/actions/workflows/daily.yml) checks every 15 minutes for a missing verified discovery on the current UTC date. The [Cloudflare backup](timer/worker.mjs) can request the same daily check independently. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
+The [monthly timer](https://github.com/tdgher0/BEHOLDER/actions/workflows/daily.yml) checks for a missing monthly release on the second at 12:37 UTC. The [Cloudflare timer](timer/worker.mjs) runs first at 04:45 UTC on the second. A run can add zero works. Only a passing release advances the `verified` branch that Cloudflare builds. The [GitHub Pages address](https://tdgher0.github.io/BEHOLDER/) forwards visitors to production.
 
 Each work links to its source and image rights. The collection includes public-domain and CC0 material. Check the individual credit before reuse. To report a correction, [open an issue](https://github.com/tdgher0/BEHOLDER/issues/new) with the artwork title and source URL.
 

@@ -32,7 +32,7 @@ test('only dispatch when the UTC receipt is missing', async t => {
   const key = pair.privateKey.export({ type: 'pkcs8', format: 'der' }).toString('base64');
   const APP_CREDENTIAL = JSON.stringify({ id: 123, key });
   await worker.scheduled({ scheduledTime }, { APP_CREDENTIAL });
-  receipt = { day: '2027-01-01' };
+  receipt = { month: '2027-01' };
   await worker.scheduled({ scheduledTime }, {});
   assert.deepEqual(calls, [
     'https://api.github.com/repos/tdgher0/BEHOLDER/actions/workflows/daily.yml/dispatches',

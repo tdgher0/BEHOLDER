@@ -22,14 +22,17 @@ def evidence(row,x):
         row['options']==[dict(id=k,text=v) for k,v in zip('abcd',choices)] and
         r['story']==lead and r.get('detail')==detail and choices[0].casefold() in lead.casefold())
 
-def audit(rows,records):
+def failures(rows,records):
     sources={'cma:'+str(x['id']):x for x in records}
-    checked=0
     for row in rows:
         if not (row.get('entity_id') or '').startswith('cma:'):continue
         x=sources.get(row['entity_id'])
-        if not x or not evidence(row,x):raise ValueError(row['entity_id'])
-        checked+=1
-    print('Museum records checked:',checked)
+        if not x or not evidence(row,x):
+            yield row
+
+
+def audit(rows, records):
+    for row in failures(rows, records):
+        raise ValueError(row["entity_id"])
 
 if __name__=='__main__':audit(read(ROOT),catalog())

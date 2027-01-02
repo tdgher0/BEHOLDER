@@ -1,10 +1,10 @@
-name: Daily museum timer
+name: Monthly museum timer
 on:
   workflow_dispatch:
     inputs:
       tick: {type: string, required: true}
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '37 12 2 * *'
 permissions: {}
 concurrency:
   group: daily-museum-timer
@@ -12,6 +12,7 @@ concurrency:
 jobs:
   due:
     if: github.repository == 'tdgher0/BEHOLDER' && !github.event.repository.private
+      && (github.event_name == 'schedule' || contains(inputs.tick, '-02T04:45:'))
     runs-on: ubuntu-latest
     permissions: {contents: read}
     outputs:
@@ -26,7 +27,7 @@ jobs:
         run: |
           if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
             echo "Superseded by a newer commit. Waiting for the next timer."
-          elif grep -q 53137078188 exhibition/schedule.json || [[  "$(jq -er '.day // empty' exhibition/schedule.json)" != "$(date -u +%F)" ]]; then
+          elif [[ "$(jq -r '.month // empty' exhibition/schedule.json)" != "$(date -u +%Y-%m)" ]]; then
             echo "collect=true" >> "$GITHUB_OUTPUT"
           fi
   release:
