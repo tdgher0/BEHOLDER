@@ -13,7 +13,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
 function getFile(url){let n=new URL(url,'http://localhost').pathname;let f=path.resolve(dist,n==='/'?'index.html':n.slice(1));if(!f.startsWith(dist+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return null;return f}
 let server,base='https://unseen.test';
 if(!staticRoute){server=http.createServer((req,res)=>{const f=getFile(req.url);if(!f){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f))});await new Promise(r=>server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+server.address().port}
-const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage'],timeout:20000});
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
 const screenshots=process.env.SCREENSHOTS;
 async function makePage(viewport={width:360,height:800},failImages=false,disableStorage=false,mode="normal"){
  const page=await b.newPage({viewport});

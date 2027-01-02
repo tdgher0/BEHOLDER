@@ -21,14 +21,13 @@ runs:
         python -m pytest -q tests
     - name: Build and test the exhibition
       working-directory: web
-      env:
-        CHROMIUM_PATH: /usr/bin/google-chrome
       shell: bash
       run: |
         npm ci --no-audit --no-fund
         npm run verify:deps
         npm test
         npm run build
+        npx --no-install playwright install --with-deps chromium --only-shell
         npm run test:e2e
         node e2e/tour.mjs
         node e2e/gallery.mjs
