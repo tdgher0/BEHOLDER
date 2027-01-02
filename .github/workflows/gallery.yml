@@ -29,7 +29,7 @@ jobs:
         with:
           expand: ${{ github.workflow == 'Monthly museum timer' || inputs.expand == true ||
                 startsWith(github.event.head_commit.message, '[discover]') }}
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: ${{ vars.CLOUDFLARE_SITE && 'web/github-redirect' || 'web/dist' }}
           retention-days: 1
