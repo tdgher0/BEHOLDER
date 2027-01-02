@@ -51,6 +51,27 @@ npm run dev
 
 Open the local URL printed by Vite. Use `npm run build` followed by `npm run preview` to try the production build.
 
+## Reproduce the mobile performance test
+
+From `web/` after `npm ci`, run the production build and the [Chromium harness](web/e2e/performance.mjs).
+
+```sh
+npm run build
+npx playwright install chromium
+npm run test:perf
+```
+
+| Emulated profile | Bandwidth | Round-trip time | CPU slowdown |
+| --- | ---: | ---: | ---: |
+| Good mobile | 10 Mbps | 50 ms | 2× |
+| Slow mobile | 1.6 Mbps | 150 ms | 4× |
+
+The default is three trials per profile. Set `PERF_OUTPUT` to a writable file path to save the JSON. Compare runs on the same machine and Chromium version, with matching content version and challenge count. The harness serves built assets over loopback. Public network and physical device performance can differ.
+
+## Deploy a verified gallery
+
+Follow the [release guide](docs/development.md). Cloudflare Pages uses the `verified` branch, root `web`, build command `npm run build` and output directory `dist`. Keep source evidence outside the public build. After release, open a round, inspect a detail, reveal its story and check the museum citation. Confirm a reload restores progress.
+
 ## Navigate the repository
 
 | Path | Start here to change |
