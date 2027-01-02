@@ -27,7 +27,12 @@ async function makePage(viewport={width:360,height:800},failImages=false,disable
  });
  return {page,external};
 }
-async function ready(page){await page.locator('.option').first().waitFor({timeout:15000});assert.equal(await page.locator('.option').count(),4)}
+async function ready(page) {
+  const options = page.locator('.option');
+  await options.first().waitFor({ timeout: 15000 });
+  assert.equal(await options.count(), 4);
+  await page.locator('.image-matte img').evaluate(image => image.decode());
+}
 async function screenshot(page,name){if(screenshots){fs.mkdirSync(screenshots,{recursive:true});await page.screenshot({path:path.join(screenshots,name+'.png'),fullPage:true})}}
 
 export { dist, manifest, count, base, makePage, ready, screenshot };

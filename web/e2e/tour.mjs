@@ -23,6 +23,7 @@ try {
       if (state === 'story') await page.getByText('Read more').click();
       for (const [width, height] of sizes) {
         await page.setViewportSize({width, height});
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
         const fits = await page.evaluate(() => {
           const bounds = s => document.querySelector(s).getBoundingClientRect();
           return document.documentElement.scrollHeight <= innerHeight &&
